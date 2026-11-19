@@ -9,6 +9,23 @@ have to do when upgrading. When cutting a release, copy the section for that
 version into the update panel — `php spark update:manifest` embeds it in the
 release, and connected instances see it on `/admin/updates`.
 
+## [1.12.6] - 2026-11-19
+
+Dependency update, no change to the application itself. This release ships
+`vendor/`, so the update panel will offer it as a required step.
+
+### Changed
+
+- **CodeIgniter 4.7.4 → 4.7.6.**
+- `firebase/php-jwt` 7.2.1 → 7.2.2 (verification of Trusted Publishing
+  tokens), `league/commonmark` 2.10.3 → 2.10.7 (README rendering),
+  `nette/schema` 1.3.6 → 1.4.0, `nette/utils` 4.1.5 → 4.1.6 and
+  `symfony/deprecation-contracts` 3.7.1 → 3.8.1.
+- Development tools only, not shipped: PHPUnit 10.5.67, PHP-CS-Fixer 3.95.32
+  and the Symfony components they use.
+
+None of these bring a database migration.
+
 ## [1.12.5] - 2026-10-09
 
 Third batch from the security and architecture review: one place for API
