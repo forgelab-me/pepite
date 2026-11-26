@@ -1,14 +1,33 @@
 <?= $this->extend('layout/main') ?>
-<?= $this->section('title') ?>My packages<?= $this->endSection() ?>
+<?= $this->section('title') ?>My account<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-    <h1 class="h3 mb-0">My packages</h1>
-    <a class="btn btn-primary" href="<?= site_url('account/keys') ?>"><i class="bi bi-key me-1"></i>API keys</a>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+    <h1 class="h3 mb-0">My account</h1>
+    <a class="btn btn-primary" href="<?= site_url('account/keys') ?>"><i class="bi bi-key me-1"></i>My API keys</a>
 </div>
+<?php $accountEmail = auth()->user()?->email; ?>
+<?php if ($accountEmail): ?><p class="text-body-secondary mb-3">Signed in as <strong><?= esc($accountEmail) ?></strong></p><?php endif ?>
+
+<h2 class="h5">Packages I own</h2>
+<p class="text-body-secondary">
+    You own a package once you push it first, in any feed. Owners can push new versions and delist or
+    relist versions; you manage only your own packages here.
+</p>
 
 <?php if ($packages === []): ?>
-    <p class="text-body-secondary">No package pushed under this account yet — issue an API key and push one.</p>
+    <div class="card">
+        <div class="card-body">
+            <p>No package pushed under this account yet.</p>
+            <ol class="mb-3">
+                <li><a href="<?= site_url('account/keys/create') ?>">Issue an API key</a> for a feed.</li>
+                <li>Push a package with it, using the feed's source URL (shown on each feed's page under <a href="<?= site_url('/') ?>">Feeds</a>):
+                    <pre class="mb-0 mt-2 small"><code>dotnet nuget push MyPackage.1.0.0.nupkg -s &lt;feed source URL&gt; -k &lt;your API key&gt;</code></pre>
+                </li>
+            </ol>
+            <p class="mb-0 text-body-secondary">Only feeds that are public and accept new packages can be claimed this way.</p>
+        </div>
+    </div>
 <?php else: ?>
     <div class="card">
         <div class="table-responsive">

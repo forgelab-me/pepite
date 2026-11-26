@@ -30,7 +30,7 @@
             <div class="mb-3">
                 <label class="form-label" for="feed">Feed (optional, restricts the key)</label>
                 <select class="form-select" id="feed" name="feed">
-                    <option value="">— unrestricted —</option>
+                    <option value="">— all feeds (unrestricted) —</option>
                     <?php foreach ($feeds as $feed): ?>
                         <option value="<?= esc($feed['slug']) ?>"><?= esc($feed['name']) ?></option>
                     <?php endforeach ?>

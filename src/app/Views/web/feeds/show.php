@@ -8,10 +8,12 @@
         <h1 class="h3 mb-1"><?= esc($feed['name']) ?></h1>
         <?php if (! empty($feed['description'])): ?><p class="text-body-secondary"><?= esc($feed['description']) ?></p><?php endif ?>
     </div>
-    <a class="text-body-secondary" href="<?= site_url('browse/' . $feed['slug'] . '/recent.atom') ?>" title="Recent versions, as an Atom feed">
-        <i class="bi bi-rss"></i>
+    <a class="text-body-secondary text-decoration-none" href="<?= site_url('browse/' . $feed['slug'] . '/recent.atom') ?>" title="Subscribe in a feed reader to be notified of new versions published here">
+        <i class="bi bi-rss"></i> <small>Atom: recent versions</small>
     </a>
 </div>
+
+<?= view('web/feeds/_source', ['feed' => $feed]) ?>
 
 <form method="get" class="d-flex flex-wrap gap-2 mb-3">
     <div class="input-group" style="max-width: 24rem;">

@@ -9,6 +9,46 @@ have to do when upgrading. When cutting a release, copy the section for that
 version into the update panel — `php spark update:manifest` embeds it in the
 release, and connected instances see it on `/admin/updates`.
 
+## [1.13.0] - 2026-11-26
+
+Clearer feeds and "My account". The concept of a feed was hard to read from the
+interface: nowhere to find the URL to add to NuGet, settings with no
+explanation, and API-key lists that hid which feed a key reaches. This release
+changes the interface only: no change to the NuGet protocol, no database
+migration, and no new dependency.
+
+### Added
+
+- **The NuGet source URL of a feed, ready to copy.** Shown on a feed's public
+  page, on its settings page and in the admin feed list, with a Copy button and
+  the `dotnet nuget add source` command. For a private feed the command carries
+  the `--password <API_KEY>` part and the page says how to authenticate.
+- **Help under every feed setting** (create and edit forms): what the slug is
+  and that it cannot be changed, what *Private* implies (the feed is also
+  hidden from the public site), what *Refuse new identifiers* implies (it also
+  removes the feed from the self-service key form), and what the accepted
+  package types are (`Dependency`, `DotnetTool`, `Template`, or a custom name).
+- **Self-service key page.** A permissions column (push, delist, read), and a
+  key issued by an admin without a feed restriction now reads "All feeds"
+  instead of "unknown feed".
+- **After issuing a key**, a warning that it will not be shown again, a Copy
+  button, and the ready-to-run `dotnet nuget push` command for the feed it was
+  issued for.
+- **My account** shows who is signed in and, when empty, the steps to push a
+  first package. A package's page links to its public page.
+
+### Changed
+
+- **Admin API keys list shows the feed each key is restricted to**, not just
+  its identifier pattern. A key with no restriction at all is now labelled
+  "Unrestricted — all feeds" rather than "none", which read as harmless when it
+  is the broadest case.
+- Navigation and labels: "Admin feeds" is now "Manage feeds", the feed's Atom
+  link is labelled "Atom: recent versions", *Edit* is now *Settings* in the
+  admin feed list, and the "My packages" page is titled "My account".
+- The confirmation prompt for deleting a feed now says it also revokes the API
+  keys restricted only to that feed (it already did).
+
 ## [1.12.6] - 2026-11-19
 
 Dependency update, no change to the application itself. This release ships

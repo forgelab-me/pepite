@@ -12,7 +12,7 @@
 <div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead><tr><th>Name</th><th>Account</th><th>Restrictions</th><th>Last used</th><th></th></tr></thead>
+            <thead><tr><th>Name</th><th>Account</th><th>Feed &middot; identifiers</th><th>Last used</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($keys as $key): ?>
                 <tr>
@@ -20,10 +20,12 @@
                     <td><?= esc($key['username']) ?></td>
                     <td>
                         <?php if (empty($rules[$key['id']])): ?>
-                            <span class="text-body-secondary">none</span>
+                            <span class="badge text-bg-warning" title="No restriction: this key can publish to, and read, every feed">Unrestricted — all feeds</span>
                         <?php else: ?>
                             <?php foreach ($rules[$key['id']] as $rule): ?>
-                                <code><?= esc($rule['id_pattern'] ?? '*') ?></code><?= $rule['can_create_package'] ? '' : ' (cannot create)' ?><br>
+                                <?php $ruleFeedId = $rule['feed_id'] === null ? null : (int) $rule['feed_id']; ?>
+                                <strong><?= $ruleFeedId === null ? 'All feeds' : esc($feedNames[$ruleFeedId] ?? ('feed #' . $ruleFeedId)) ?></strong>
+                                &middot; <code><?= esc($rule['id_pattern'] ?? '*') ?></code><?= $rule['can_create_package'] ? '' : ' (cannot create)' ?><br>
                             <?php endforeach ?>
                         <?php endif ?>
                     </td>

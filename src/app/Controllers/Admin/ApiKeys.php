@@ -34,7 +34,17 @@ final class ApiKeys extends Controller
             $byIdentity[(int) $rule['identity_id']][] = $rule;
         }
 
-        return $this->response->setBody(view('admin/keys/index', ['keys' => $keys, 'rules' => $byIdentity]));
+        $feedNames = [];
+
+        foreach (model(FeedModel::class)->findAll() as $feed) {
+            $feedNames[(int) $feed['id']] = (string) $feed['name'];
+        }
+
+        return $this->response->setBody(view('admin/keys/index', [
+            'keys'      => $keys,
+            'rules'     => $byIdentity,
+            'feedNames' => $feedNames,
+        ]));
     }
 
     public function create(): ResponseInterface

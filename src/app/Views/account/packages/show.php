@@ -2,9 +2,16 @@
 <?= $this->section('title') ?><?= esc($package['package_id']) ?> — My packages<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<a class="d-inline-block mb-3 text-body-secondary text-decoration-none" href="<?= site_url('account') ?>">&larr; My packages</a>
+<a class="d-inline-block mb-3 text-body-secondary text-decoration-none" href="<?= site_url('account') ?>">&larr; My account</a>
 <h1 class="h3"><?= esc($package['package_id']) ?></h1>
-<p class="text-body-secondary">Feed: <?= esc($feed['name']) ?></p>
+<p class="text-body-secondary">
+    Feed: <?= esc($feed['name']) ?>
+    <?php if ($feed['visibility'] === 'public'): ?>
+        &middot; <a href="<?= site_url('browse/' . $feed['slug'] . '/' . $package['package_id_lower']) ?>">View public page</a>
+    <?php else: ?>
+        &middot; private feed, no public page
+    <?php endif ?>
+</p>
 
 <div class="card">
     <div class="table-responsive">

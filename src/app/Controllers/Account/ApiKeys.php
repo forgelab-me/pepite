@@ -33,7 +33,7 @@ final class ApiKeys extends Controller
         $userId = (int) auth()->id();
 
         $keys = db_connect()->table('auth_identities')
-            ->select('id, name, last_used_at')
+            ->select('id, name, last_used_at, extra')
             ->where('type', 'access_token')
             ->where('user_id', $userId)
             ->orderBy('id', 'DESC')
@@ -47,11 +47,22 @@ final class ApiKeys extends Controller
         $byIdentity = [];
 
         foreach ($rules as $rule) {
-            $rule['feed_name']                        = $feedNames[(int) $rule['feed_id']] ?? 'unknown feed';
+            // A rule with no feed (an admin-issued key) reaches every feed.
+            $rule['feed_name']                        = $rule['feed_id'] === null ? null : ($feedNames[(int) $rule['feed_id']] ?? 'unknown feed');
             $byIdentity[(int) $rule['identity_id']][] = $rule;
         }
 
-        return $this->response->setBody(view('account/keys/index', ['keys' => $keys, 'rules' => $byIdentity]));
+        $permissions = [];
+
+        foreach ($keys as $key) {
+            $permissions[(int) $key['id']] = $this->permissionLabels($key['extra']);
+        }
+
+        return $this->response->setBody(view('account/keys/index', [
+            'keys'        => $keys,
+            'rules'       => $byIdentity,
+            'permissions' => $permissions,
+        ]));
     }
 
     public function create(): ResponseInterface
@@ -81,7 +92,10 @@ final class ApiKeys extends Controller
             ['feed_id' => (int) $feed['id'], 'id_pattern' => null, 'can_create_package' => true],
         );
 
-        return $this->response->setBody(view('account/keys/created', ['token' => $token->raw_token]));
+        return $this->response->setBody(view('account/keys/created', [
+            'token' => $token->raw_token,
+            'feed'  => $feed,
+        ]));
     }
 
     public function revoke(int $identityId): ResponseInterface
@@ -99,6 +113,29 @@ final class ApiKeys extends Controller
         service('apiKeyIssuer')->revoke($identityId);
 
         return redirect()->to(site_url('account/keys'))->with('message', 'Key revoked.');
+    }
+
+    /**
+     * What a key may do, in the words the UI uses, from the serialized scope
+     * list Shield stores in auth_identities.extra.
+     *
+     * @return list<string>
+     */
+    private function permissionLabels(mixed $extra): array
+    {
+        $scopes = is_string($extra) ? @unserialize($extra, ['allowed_classes' => false]) : [];
+
+        if (! is_array($scopes)) {
+            return [];
+        }
+
+        $labels = [
+            'packages.push'   => 'push',
+            'packages.unlist' => 'delist',
+            'packages.read'   => 'read',
+        ];
+
+        return array_values(array_intersect_key($labels, array_flip($scopes)));
     }
 
     /**

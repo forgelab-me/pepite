@@ -157,6 +157,37 @@ page in the admin console, which shows the exact YAML to paste for whichever pro
 Full guide, including how a *protected* environment can put a human approval between a push and a
 publish: **[docs/trusted-publishing.md](docs/trusted-publishing.md)**.
 
+## Feeds
+
+A feed is an independent NuGet package source: its own catalog, visibility and publishing rules
+on the same server. Create and manage them from `/admin/feeds` (or `php spark pepite:feed`).
+
+- **Source URL** — `https://your-host/feeds/{slug}/v3/index.json`. It is shown, with a Copy
+  button and the `dotnet nuget add source` command, on the feed's public page, its settings page
+  and the admin feed list. The slug is chosen at creation and can't be changed, since it is part
+  of that URL.
+- **Private** — reading requires an API key with the `packages.read` scope, sent as the HTTP
+  Basic password (the username is ignored). A private feed is also hidden from the public site:
+  it isn't listed and its `/browse/{slug}` pages return 404. Unchecked, anyone can read, search
+  and browse the feed.
+- **Refuse new identifiers** — only packages already in the feed can receive new versions. It
+  also removes the feed from the self-service key form (see below).
+- **Accepted package types** — empty accepts everything; otherwise a comma-separated list
+  matched against the `packageType` declared in a package's `.nuspec` (`Dependency`, the
+  default, `DotnetTool`, `Template`, or any custom name such as `Application`).
+- **Atom feed** — `/browse/{slug}/recent.atom` lists the latest versions published in a public
+  feed, for a feed reader.
+
+```bash
+dotnet nuget add source https://your-host/feeds/default/v3/index.json --name default
+# private feed:
+dotnet nuget add source https://your-host/feeds/internal/v3/index.json --name internal \
+  --username any --password <API_KEY> --store-password-in-clear-text
+```
+
+Deleting a feed removes all its packages and files, and revokes the API keys restricted only to
+that feed.
+
 ## Third-party contributors (self-service)
 
 Registration is open by default (`Config\Auth::$allowRegistration`) — any account can push its
@@ -164,7 +195,9 @@ own packages without an admin issuing a key for them by hand. At `/account/keys`
 user issues a key scoped to exactly one feed, picked from those that are both **public** and
 accept new packages (`allow_new_packages`). A feed that doesn't allow new packages has no
 self-service path to ownership at all — not through this form, not any other way — so it never
-appears in the list. `/account` lists every package the current user owns, across every feed.
+appears in the list. `/account` ("My account") lists every package the current user owns, across
+every feed; a package is owned from its first push. After issuing a key, the page shows it once
+with the `dotnet nuget push` command for that feed.
 
 A self-service key never carries the `packages.read` scope, on purpose: it can push and delist,
 nothing more. See the Security section below for why.

@@ -183,7 +183,7 @@
                 <?php if (function_exists('auth') && auth()->loggedIn()): ?>
                     <li class="nav-item"><a class="nav-link" href="<?= site_url('account') ?>">My account</a></li>
                     <?php if (auth()->user()->inGroup('admin')): ?>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/feeds') ?>">Admin feeds</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/feeds') ?>">Manage feeds</a></li>
                         <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/keys') ?>">API keys</a></li>
                         <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/users') ?>">Admins</a></li>
                         <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/audit') ?>">Audit</a></li>

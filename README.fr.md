@@ -159,6 +159,39 @@ de workflow précis. À configurer depuis la page **Publishers** d'un feed dans 
 complet, notamment comment un *environment* protégé peut placer une validation humaine entre un
 push et une publication : **[docs/trusted-publishing.md](docs/trusted-publishing.md)** (anglais).
 
+## Feeds
+
+Un feed est une source de packages NuGet indépendante : son propre catalogue, sa propre
+visibilité et ses propres règles de publication, sur le même serveur. Ils se créent et se gèrent
+depuis `/admin/feeds` (ou `php spark pepite:feed`).
+
+- **URL de source** — `https://votre-hote/feeds/{slug}/v3/index.json`. Elle est affichée, avec un
+  bouton Copier et la commande `dotnet nuget add source`, sur la page publique du feed, sur sa
+  page de réglages et dans la liste admin. Le slug se choisit à la création et ne change plus,
+  puisqu'il fait partie de cette URL.
+- **Private** — la lecture exige une clé API portant le scope `packages.read`, envoyée comme mot
+  de passe HTTP Basic (le nom d'utilisateur est ignoré). Un feed privé est aussi masqué du site
+  public : il n'est pas listé et ses pages `/browse/{slug}` renvoient 404. Décoché, tout le monde
+  peut lire, chercher et parcourir le feed.
+- **Refuse new identifiers** — seuls les packages déjà présents dans le feed peuvent recevoir de
+  nouvelles versions. Cela retire aussi le feed du formulaire de clé en libre-service (voir
+  ci-dessous).
+- **Types de package acceptés** — vide, tout est accepté ; sinon une liste séparée par des
+  virgules, comparée au `packageType` déclaré dans le `.nuspec` du package (`Dependency`, la
+  valeur par défaut, `DotnetTool`, `Template`, ou un nom libre comme `Application`).
+- **Flux Atom** — `/browse/{slug}/recent.atom` liste les dernières versions publiées dans un feed
+  public, pour un lecteur de flux.
+
+```bash
+dotnet nuget add source https://votre-hote/feeds/default/v3/index.json --name default
+# feed privé :
+dotnet nuget add source https://votre-hote/feeds/interne/v3/index.json --name interne \
+  --username any --password <CLE_API> --store-password-in-clear-text
+```
+
+Supprimer un feed supprime tous ses packages et leurs fichiers, et révoque les clés API
+restreintes à ce seul feed.
+
 ## Contributeurs tiers (libre-service)
 
 L'inscription est ouverte par défaut (`Config\Auth::$allowRegistration`) — n'importe quel compte
@@ -167,7 +200,9 @@ peut pousser ses propres packages sans qu'un admin lui crée une clé à la main
 ceux qui sont à la fois **publics** et acceptent de nouveaux packages (`allow_new_packages`). Un
 feed qui n'accepte pas de nouveaux packages n'offre aucun chemin vers la propriété en
 libre-service — ni par ce formulaire, ni autrement — donc il n'apparaît jamais dans la liste.
-`/account` liste tous les packages possédés par le compte courant, tous feeds confondus.
+`/account` (« My account ») liste tous les packages possédés par le compte courant, tous feeds
+confondus ; un package est possédé dès son premier push. Après l'émission d'une clé, la page
+l'affiche une seule fois avec la commande `dotnet nuget push` du feed concerné.
 
 Une clé en libre-service ne porte jamais le scope `packages.read`, volontairement : elle peut
 pousser et délister, rien de plus. Voir la section Sécurité ci-dessous pour la raison.

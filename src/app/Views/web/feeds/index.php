@@ -2,7 +2,11 @@
 <?= $this->section('title') ?>Pépite<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<h1 class="h3 mb-3">Feeds</h1>
+<h1 class="h3 mb-1">Feeds</h1>
+<p class="text-body-secondary mb-3">
+    A feed is an independent NuGet package source. Open one to browse its packages and get the URL
+    to add to NuGet. Private feeds are not listed here.
+</p>
 
 <form method="get" action="<?= site_url('search') ?>" class="mb-3">
     <div class="input-group" style="max-width: 24rem;">
