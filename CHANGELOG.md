@@ -110,6 +110,12 @@ release, and connected instances see it on `/admin/updates`.
 - The grey outline buttons (Copy, Manage, Delist…) were hard to read on the
   dark theme, and the hamburger icon was invisible on the dark navbar.
 
+### Upgrading
+
+Nothing to migrate, no setting to change. The one thing that behaves
+differently: `GET /logout` no longer ends the session. A script or bookmark
+that used it to sign out must send a `POST` to `/logout` with a CSRF token.
+
 ## [1.13.0] - 2026-11-26
 
 Clearer feeds and "My account". The concept of a feed was hard to read from the
