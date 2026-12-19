@@ -11,6 +11,78 @@ release, and connected instances see it on `/admin/updates`.
 
 ## [Unreleased]
 
+### Changed
+
+- **Dates, counts and sizes are formatted for people.** "Last used" shows
+  "5 minutes ago", "yesterday" or the date ("7 Aug 2026") from a week on,
+  instead of `2026-08-07 17:33:30`; hovering shows the exact moment. Counts get
+  thousands separators and singular/plural wording ("1 download", "1,234
+  downloads"), numeric columns are right-aligned with equal-width digits, file
+  sizes use one format everywhere (including `GB`), yes/no cells read "Yes" and
+  a muted "No", and a package card with more than five tags shows "+N more".
+  The audit log keeps its exact timestamps and its header now says the
+  timezone.
+- **Text and buttons now meet WCAG AA contrast (4.5:1) in the light and dark
+  themes.** White text on the dark-theme buttons and badges was 2.1:1 to 3.3:1,
+  and the gold links and buttons of the light theme were 3.7:1 to 3.9:1.
+  Buttons and badges now use a deeper gold with white text by day and a
+  brighter one with dark text at night.
+- **The dark theme keeps the gold accent** instead of switching to blue, and
+  *warning* (prerelease badge, unrestricted keys, cautions) is orange in both
+  themes so it no longer looks like the accent.
+
+- **The navbar shows where you are.** The current section is highlighted and
+  announced to screen readers, and a "Skip to content" link appears on the
+  first Tab.
+- **A single "Admin" menu in the navbar.** Manage feeds, API keys, Admins,
+  Audit and Updates move into one drop-down, so an administrator sees five
+  entries instead of nine. The menu works from the keyboard (arrows,
+  Escape) and lights up whenever you are on an admin page. The "← Admin" link
+  at the top of those pages, which only led to the Updates page, is gone.
+- **Sorting a package list no longer reloads the page by itself.** Pick the
+  order, then press *Search*: changing a select with the keyboard used to
+  submit it on every arrow press. The search button now says "Search" instead
+  of showing only a magnifier.
+
+- **One confirmation dialog for every destructive action.** Deleting a feed
+  used a browser prompt, revoking a key or removing an admin used a browser
+  confirm box, and deleting a package version or a package used a typed field
+  inside the page. All of them, and the update panel's actions (apply, clear
+  cache, migrate, restore, delete a backup), now open the same dialog. Cancel
+  has the focus, Escape closes it, and where the name has to be retyped (feed,
+  package, version) the confirm button stays disabled until it matches. The
+  per-version *Delete* button in the package list no longer carries a text
+  field on every row.
+- **One Copy button everywhere**, with the same feedback: the icon turns into
+  a check and a screen reader announces "Copied to clipboard". It also works
+  when Pépite is served over plain HTTP, where the browser's clipboard API is
+  unavailable; if copying is refused, the text is selected and the button says
+  "Press Ctrl+C". The newly issued API key, which is shown only once, used to
+  fail silently in that case.
+- **Bigger touch targets.** On touch screens the small buttons of the tables
+  (Copy, Manage, Delist, Revoke…) are at least 44 px; mouse layouts are
+  unchanged. Buttons next to each other in a table row are now spaced apart.
+- Copy and confirmation now live in `public/js/pepite.js` instead of inline
+  `onclick`/`onsubmit` handlers, one step toward a Content-Security-Policy
+  (the installer and the update panel still carry inline scripts).
+
+### Fixed
+
+- The installer showed the MySQL fields (host, port, user, password) even when
+  SQLite was selected, whenever the form came back after an error. It now
+  follows the chosen engine from the first paint, and no longer relies on an
+  inline handler.
+- Icon-only controls (search, copy, the hamburger menu, "public page" links)
+  had no accessible name, decorative icons were read aloud, the install tabs
+  lacked their ARIA roles, and form error boxes were not announced. All fixed.
+- Scrollbars, native dropdowns and form controls now follow the dark theme
+  everywhere, not only inside cards.
+- Buttons turned Bootstrap blue on hover, focus and press, and the installer's
+  buttons were blue from the start. Every button state, the focus rings and the
+  checkbox tick now follow the palette, the installer pages included.
+- The grey outline buttons (Copy, Manage, Delist…) were hard to read on the
+  dark theme, and the hamburger icon was invisible on the dark navbar.
+
 ## [1.13.0] - 2026-11-26
 
 Clearer feeds and "My account". The concept of a feed was hard to read from the

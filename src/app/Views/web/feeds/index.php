@@ -10,8 +10,8 @@
 
 <form method="get" action="<?= site_url('search') ?>" class="mb-3">
     <div class="input-group" style="max-width: 24rem;">
-        <input type="search" class="form-control" name="q" placeholder="Search every feed" required>
-        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-search"></i></button>
+        <input type="search" class="form-control" name="q" placeholder="Search every feed" aria-label="Search every feed" required>
+        <button type="submit" class="btn btn-outline-secondary" aria-label="Search"><i aria-hidden="true" class="bi bi-search"></i><span class="d-none d-sm-inline ms-1">Search</span></button>
     </div>
 </form>
 

@@ -2,11 +2,9 @@
 <?= $this->section('title') ?>Admins — Admin<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<a class="d-inline-block mb-3 text-body-secondary text-decoration-none" href="<?= site_url('admin/updates') ?>">&larr; Admin</a>
-
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h1 class="h3 mb-0">Admin accounts</h1>
-    <a class="btn btn-primary" href="<?= site_url('admin/users/create') ?>"><i class="bi bi-plus-lg me-1"></i>New admin</a>
+    <a class="btn btn-primary" href="<?= site_url('admin/users/create') ?>"><i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New admin</a>
 </div>
 
 <div class="card">
@@ -33,7 +31,8 @@
                     <td class="text-end text-nowrap">
                         <?php if ((int) $admin['id'] !== $currentUserId): ?>
                             <form method="post" action="<?= site_url('admin/users/' . $admin['id'] . '/delete') ?>"
-                                  onsubmit="return confirm('Remove admin access for <?= esc($admin['email'], 'js') ?>?');">
+                                  data-confirm="Remove admin access for <?= esc($admin['email'], 'attr') ?>?"
+                                  data-confirm-title="Remove administrator" data-confirm-button="Remove access">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Remove access</button>
                             </form>

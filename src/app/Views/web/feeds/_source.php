@@ -18,10 +18,11 @@ $command   = sprintf('dotnet nuget add source %s --name %s', $sourceUrl, $feed['
 <?php if ($compact): ?>
     <div class="input-group input-group-sm mt-1" style="max-width: 26rem;">
         <input type="text" class="form-control font-monospace" id="<?= esc($sourceId) ?>" value="<?= esc($sourceUrl) ?>" readonly
-               aria-label="NuGet source URL of <?= esc($feed['name']) ?>" onfocus="this.select()">
+               aria-label="NuGet source URL of <?= esc($feed['name']) ?>" data-autoselect>
         <button type="button" class="btn btn-outline-secondary" title="Copy the NuGet source URL"
-                onclick="navigator.clipboard.writeText(document.getElementById('<?= esc($sourceId, 'js') ?>').value)">
-            <i class="bi bi-clipboard"></i>
+                aria-label="Copy the NuGet source URL of <?= esc($feed['name']) ?>"
+                data-copy="#<?= esc($sourceId, 'attr') ?>">
+            <i aria-hidden="true" class="bi bi-clipboard"></i>
         </button>
     </div>
 <?php else: ?>
@@ -36,10 +37,9 @@ $command   = sprintf('dotnet nuget add source %s --name %s', $sourceUrl, $feed['
             </p>
             <div class="input-group mb-2">
                 <input type="text" class="form-control font-monospace" id="<?= esc($sourceId) ?>" value="<?= esc($sourceUrl) ?>" readonly
-                       aria-label="NuGet source URL" onfocus="this.select()">
-                <button type="button" class="btn btn-outline-secondary"
-                        onclick="navigator.clipboard.writeText(document.getElementById('<?= esc($sourceId, 'js') ?>').value)">
-                    <i class="bi bi-clipboard me-1"></i>Copy
+                       aria-label="NuGet source URL" data-autoselect>
+                <button type="button" class="btn btn-outline-secondary" data-copy="#<?= esc($sourceId, 'attr') ?>">
+                    <i aria-hidden="true" class="bi bi-clipboard me-1"></i><span data-copy-label>Copy</span>
                 </button>
             </div>
             <pre class="mb-0 small"><code><?= esc($command) ?></code></pre>

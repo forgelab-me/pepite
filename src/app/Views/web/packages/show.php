@@ -31,32 +31,32 @@
 
 <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-primary" href="<?= site_url('feeds/' . $feed['slug'] . '/v3/flatcontainer/' . $package['package_id_lower'] . '/' . $version['version_normalized_lower'] . '/' . $package['package_id_lower'] . '.' . $version['version_normalized_lower'] . '.nupkg') ?>">
-        <i class="bi bi-download me-1"></i>Download the .nupkg
+        <i aria-hidden="true" class="bi bi-download me-1"></i>Download the .nupkg
     </a>
 </div>
 
 <div class="card mb-3">
     <div class="card-header">Install</div>
     <div class="card-body">
-        <ul class="nav nav-tabs" role="tablist">
+        <ul class="nav nav-tabs" role="tablist" aria-label="Install method">
             <li class="nav-item" role="presentation">
-                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#install-cli" type="button">.NET CLI</button>
+                <button class="nav-link active" id="install-cli-tab" role="tab" aria-selected="true" aria-controls="install-cli" data-bs-toggle="tab" data-bs-target="#install-cli" type="button">.NET CLI</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#install-pkgref" type="button">PackageReference</button>
+                <button class="nav-link" id="install-pkgref-tab" role="tab" aria-selected="false" aria-controls="install-pkgref" tabindex="-1" data-bs-toggle="tab" data-bs-target="#install-pkgref" type="button">PackageReference</button>
             </li>
         </ul>
         <div class="tab-content pt-3">
-            <div class="tab-pane fade show active" id="install-cli">
+            <div class="tab-pane fade show active" id="install-cli" role="tabpanel" aria-labelledby="install-cli-tab">
                 <div class="d-flex gap-2">
                     <code class="bg-body-tertiary rounded px-2 py-1 flex-grow-1 user-select-all" id="install-cli-text">dotnet add package <?= esc($package['package_id']) ?> --version <?= esc($version['version_normalized']) ?></code>
-                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="install-cli-text"><i class="bi bi-clipboard"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="#install-cli-text" aria-label="Copy the dotnet add package command"><i aria-hidden="true" class="bi bi-clipboard"></i></button>
                 </div>
             </div>
-            <div class="tab-pane fade" id="install-pkgref">
+            <div class="tab-pane fade" id="install-pkgref" role="tabpanel" aria-labelledby="install-pkgref-tab">
                 <div class="d-flex gap-2">
                     <code class="bg-body-tertiary rounded px-2 py-1 flex-grow-1 user-select-all" id="install-pkgref-text">&lt;PackageReference Include="<?= esc($package['package_id']) ?>" Version="<?= esc($version['version_normalized']) ?>" /&gt;</code>
-                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="install-pkgref-text"><i class="bi bi-clipboard"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="#install-pkgref-text" aria-label="Copy the PackageReference element"><i aria-hidden="true" class="bi bi-clipboard"></i></button>
                 </div>
             </div>
         </div>
@@ -79,10 +79,10 @@
                                 <span class="badge text-bg-warning ms-2">prerelease</span>
                             <?php endif ?>
                             <?php if (! empty($row['published_at'])): ?>
-                                <span class="text-body-secondary small ms-2"><?= esc(substr((string) $row['published_at'], 0, 10)) ?></span>
+                                <span class="text-body-secondary small ms-2"><?= fmt_time($row['published_at'], 'date') ?></span>
                             <?php endif ?>
                         </span>
-                        <span class="text-body-secondary small"><?= (int) ($row['downloads'] ?? 0) ?> downloads</span>
+                        <span class="text-body-secondary small"><?= fmt_count($row['downloads'] ?? 0, 'download') ?></span>
                     </li>
                 <?php endforeach ?>
             </ul>
@@ -120,8 +120,7 @@
                 <?php endif ?>
                 <li class="list-group-item">
                     <span class="text-body-secondary">Size</span><br>
-                    <?php $size = (int) ($version['size_bytes'] ?? 0); ?>
-                    <?= $size >= 1_048_576 ? number_format($size / 1_048_576, 2) . ' MB' : number_format($size / 1_024, 1) . ' KB' ?>
+                    <?= fmt_bytes($version['size_bytes'] ?? 0) ?>
                 </li>
                 <?php if (! empty($version['sha512_base64'])): ?>
                     <li class="list-group-item"><span class="text-body-secondary">SHA-512</span><br><code class="small text-break"><?= esc($version['sha512_base64']) ?></code></li>
@@ -154,7 +153,7 @@
             <?php foreach ($usedBy as $dependent): ?>
                 <li class="list-group-item d-flex justify-content-between align-items-center">
                     <a href="<?= site_url('browse/' . $feed['slug'] . '/' . $dependent['package_id_lower']) ?>"><?= esc($dependent['package_id']) ?></a>
-                    <span class="text-body-secondary small"><?= (int) $dependent['total_downloads'] ?> downloads</span>
+                    <span class="text-body-secondary small"><?= fmt_count($dependent['total_downloads'], 'download') ?></span>
                 </li>
             <?php endforeach ?>
         </ul>
@@ -169,19 +168,4 @@
     </div>
 <?php endif ?>
 
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script>
-document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-        const text = document.getElementById(btn.dataset.copy).textContent;
-        navigator.clipboard.writeText(text).then(function () {
-            const icon = btn.querySelector('i');
-            icon.className = 'bi bi-check2';
-            setTimeout(function () { icon.className = 'bi bi-clipboard'; }, 1500);
-        });
-    });
-});
-</script>
 <?= $this->endSection() ?>

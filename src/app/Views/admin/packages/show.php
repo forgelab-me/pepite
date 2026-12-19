@@ -14,7 +14,7 @@
 <div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead><tr><th>Version</th><th>Status</th><th>Downloads</th><th></th></tr></thead>
+            <thead><tr><th>Version</th><th>Status</th><th class="text-end">Downloads</th><th></th></tr></thead>
             <tbody>
             <?php foreach ($versions as $version): ?>
                 <tr>
@@ -24,9 +24,9 @@
                             <?= $version['is_listed'] ? 'listed' : 'delisted' ?>
                         </span>
                     </td>
-                    <td><?= (int) $version['downloads'] ?></td>
+                    <td class="text-end"><?= fmt_int($version['downloads']) ?></td>
                     <td class="text-end">
-                        <div class="d-flex flex-wrap gap-1 justify-content-end align-items-center">
+                        <div class="d-flex flex-wrap gap-2 justify-content-end align-items-center">
                             <?php $base = 'admin/feeds/' . $feed['id'] . '/packages/' . $package['id'] . '/versions/' . $version['id']; ?>
                             <?php if ($version['is_listed']): ?>
                                 <form method="post" action="<?= site_url($base . '/unlist') ?>" class="d-inline-block">
@@ -40,14 +40,13 @@
                                 </form>
                             <?php endif ?>
                             <?php if ($superadmin): ?>
-                                <form method="post" action="<?= site_url($base . '/purge') ?>"
-                                      class="d-inline-flex gap-1 align-items-center"
-                                      data-purge-form data-expect="<?= esc($package['package_id'], 'attr') ?>">
+                                <form method="post" action="<?= site_url($base . '/purge') ?>" class="d-inline-block"
+                                      data-confirm="Permanently delete version <?= esc($version['version_normalized'], 'attr') ?> of <?= esc($package['package_id'], 'attr') ?>? Its stored file is deleted too. This cannot be undone, and anything depending on this exact version breaks."
+                                      data-confirm-title="Delete version" data-confirm-button="Delete version"
+                                      data-confirm-expect="<?= esc($package['package_id'], 'attr') ?>">
                                     <?= csrf_field() ?>
-                                    <input type="text" name="confirm" class="form-control form-control-sm" style="width: 11rem;"
-                                           placeholder="<?= esc($package['package_id']) ?>" title="Type &quot;<?= esc($package['package_id']) ?>&quot; to confirm"
-                                           autocomplete="off" data-purge-input required>
-                                    <button type="submit" class="btn btn-sm btn-outline-danger" data-purge-submit disabled>Delete</button>
+                                    <input type="hidden" name="confirm" value="">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                                 </form>
                             <?php endif ?>
                         </div>
@@ -74,30 +73,15 @@
                 breaks.
             </p>
             <form method="post" action="<?= site_url('admin/feeds/' . $feed['id'] . '/packages/' . $package['id'] . '/purge') ?>"
-                  class="d-flex flex-wrap gap-2 align-items-center"
-                  data-purge-form data-expect="<?= esc($package['package_id'], 'attr') ?>">
+                  data-confirm="Permanently delete <?= esc($package['package_id'], 'attr') ?>? Every version and every stored file is deleted. This cannot be undone, and anything depending on it breaks."
+                  data-confirm-title="Delete package" data-confirm-button="Delete package permanently"
+                  data-confirm-expect="<?= esc($package['package_id'], 'attr') ?>">
                 <?= csrf_field() ?>
-                <input type="text" name="confirm" class="form-control" style="max-width: 20rem;"
-                       placeholder="Type &quot;<?= esc($package['package_id']) ?>&quot; to confirm" autocomplete="off"
-                       data-purge-input required>
-                <button type="submit" class="btn btn-danger" data-purge-submit disabled>Delete package permanently</button>
+                <input type="hidden" name="confirm" value="">
+                <button type="submit" class="btn btn-danger">Delete package permanently</button>
             </form>
         </div>
     </div>
 <?php endif ?>
 
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script>
-document.querySelectorAll('[data-purge-form]').forEach(function (form) {
-    var input  = form.querySelector('[data-purge-input]');
-    var button = form.querySelector('[data-purge-submit]');
-    var expect = form.dataset.expect;
-
-    input.addEventListener('input', function () {
-        button.disabled = input.value !== expect;
-    });
-});
-</script>
 <?= $this->endSection() ?>

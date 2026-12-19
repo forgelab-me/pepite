@@ -5,7 +5,7 @@
 <h1 class="h3">Key issued</h1>
 
 <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
-    <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+    <i aria-hidden="true" class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
     <div>Copy it now: it will never be shown again — only its hash is kept.</div>
 </div>
 
@@ -13,10 +13,9 @@
     <div class="card-body">
         <div class="input-group">
             <input type="text" class="form-control font-monospace" id="issued-key" value="<?= esc($token) ?>" readonly
-                   aria-label="API key" onfocus="this.select()">
-            <button type="button" class="btn btn-outline-secondary"
-                    onclick="navigator.clipboard.writeText(document.getElementById('issued-key').value)">
-                <i class="bi bi-clipboard me-1"></i>Copy
+                   aria-label="API key" data-autoselect>
+            <button type="button" class="btn btn-outline-secondary" data-copy="#issued-key">
+                <i aria-hidden="true" class="bi bi-clipboard me-1"></i><span data-copy-label>Copy</span>
             </button>
         </div>
     </div>

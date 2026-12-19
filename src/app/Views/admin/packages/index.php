@@ -11,7 +11,7 @@
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead><tr><th>Package</th><th>Downloads</th></tr></thead>
+                <thead><tr><th>Package</th><th class="text-end">Downloads</th></tr></thead>
                 <tbody>
                 <?php foreach ($packages as $package): ?>
                     <tr>
@@ -20,7 +20,7 @@
                                 <?= esc($package['package_id']) ?>
                             </a>
                         </td>
-                        <td><?= (int) $package['total_downloads'] ?></td>
+                        <td class="text-end"><?= fmt_int($package['total_downloads']) ?></td>
                     </tr>
                 <?php endforeach ?>
                 </tbody>

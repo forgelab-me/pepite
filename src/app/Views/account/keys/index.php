@@ -6,7 +6,7 @@
 
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
     <h1 class="h3 mb-0">My API keys</h1>
-    <a class="btn btn-primary" href="<?= site_url('account/keys/create') ?>"><i class="bi bi-plus-lg me-1"></i>New key</a>
+    <a class="btn btn-primary" href="<?= site_url('account/keys/create') ?>"><i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New key</a>
 </div>
 <p class="text-body-secondary mb-3">
     A key lets <code>dotnet nuget push</code> publish as you. Keys you issue here are limited to one feed.
@@ -34,10 +34,11 @@
                             <?php endif ?>
                         </td>
                         <td><?= esc(implode(', ', $permissions[(int) $key['id']] ?? []) ?: '—') ?></td>
-                        <td><?= esc($key['last_used_at'] ?? 'never') ?></td>
+                        <td><?= fmt_time($key['last_used_at'] ?? null) ?></td>
                         <td class="text-end">
                             <form method="post" action="<?= site_url('account/keys/' . $key['id'] . '/revoke') ?>"
-                                  onsubmit="return confirm('Revoke this key?');">
+                                  data-confirm="Revoke the key “<?= esc($key['name'], 'attr') ?>”? Anything still using it stops working immediately."
+                                  data-confirm-title="Revoke API key" data-confirm-button="Revoke key">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Revoke</button>
                             </form>

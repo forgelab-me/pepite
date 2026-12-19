@@ -6,7 +6,7 @@
 <h1 class="h3">New API key</h1>
 
 <?php if ($errors !== []): ?>
-    <div class="alert alert-danger"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
+    <div class="alert alert-danger" role="alert"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
 <?php endif ?>
 
 <div class="card">

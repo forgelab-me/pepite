@@ -10,7 +10,7 @@
 </p>
 
 <?php if ($errors !== []): ?>
-    <div class="alert alert-danger"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
+    <div class="alert alert-danger" role="alert"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
 <?php endif ?>
 
 <?php if ($publishers === []): ?>
@@ -34,12 +34,13 @@
                         <td><?= esc($publisher['environment'] ?? '—') ?></td>
                         <td><?= isset($publisher['workflow']) && $publisher['workflow'] !== null ? '<code>' . esc($publisher['workflow']) . '</code>' : '—' ?></td>
                         <td><?= esc($publisher['id_pattern'] ?? '(any)') ?></td>
-                        <td><?= $publisher['can_create_package'] ? 'yes' : 'no' ?></td>
-                        <td><?= esc($publisher['last_used_at'] ?? 'never') ?></td>
+                        <td><?= fmt_bool($publisher['can_create_package']) ?></td>
+                        <td><?= fmt_time($publisher['last_used_at'] ?? null) ?></td>
                         <td class="text-end">
                             <form method="post"
                                   action="<?= site_url('admin/feeds/' . $feed['id'] . '/publishers/' . $publisher['id'] . '/delete') ?>"
-                                  onsubmit="return confirm('Remove trust in &quot;<?= esc($publisher['repository'], 'js') ?>&quot;?');">
+                                  data-confirm="Remove trust in “<?= esc($publisher['repository'], 'attr') ?>”? Its CI can no longer exchange its identity for a publish key on this feed."
+                                  data-confirm-title="Remove trusted publisher" data-confirm-button="Remove">
                                 <?= csrf_field() ?>
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
                             </form>

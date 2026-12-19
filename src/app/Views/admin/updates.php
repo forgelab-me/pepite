@@ -19,7 +19,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 <?= $this->section('content') ?>
 
 <div class="d-flex align-items-center gap-2 mb-3">
-    <i class="bi bi-arrow-repeat text-primary fs-4"></i>
+    <i aria-hidden="true" class="bi bi-arrow-repeat text-primary fs-4"></i>
     <h2 class="h5 mb-0">Updates</h2>
 </div>
 
@@ -27,7 +27,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
     <?php // No update can succeed while this holds, so it is stated on load
           // rather than left to surface as a failed update later. ?>
 <div class="alert alert-danger d-flex align-items-start gap-2 py-2 mb-3">
-    <i class="bi bi-key-fill flex-shrink-0 mt-1"></i>
+    <i aria-hidden="true" class="bi bi-key-fill flex-shrink-0 mt-1"></i>
     <div>
         <strong>Updates cannot be applied.</strong>
         <div class="small mt-1"><?= esc($keyProblem) ?></div>
@@ -37,7 +37,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 
 <?php if (! empty($serverProblem)): ?>
 <div class="alert alert-warning d-flex align-items-start gap-2 py-2 mb-3">
-    <i class="bi bi-shield-exclamation flex-shrink-0 mt-1"></i>
+    <i aria-hidden="true" class="bi bi-shield-exclamation flex-shrink-0 mt-1"></i>
     <div>
         <strong>This update server is not trustworthy over this connection.</strong>
         <div class="small mt-1"><?= esc($serverProblem) ?></div>
@@ -47,7 +47,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 
 <?php if ($pendingCount > 0 && ! $upgradePending): ?>
 <div class="alert alert-warning d-flex align-items-center gap-2 py-2 mb-3">
-    <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
+    <i aria-hidden="true" class="bi bi-exclamation-triangle-fill flex-shrink-0"></i>
     <div><?= $pendingCount ?> pending SQL migration<?= $pendingCount > 1 ? 's' : '' ?>.</div>
 </div>
 <?php endif; ?>
@@ -62,13 +62,13 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 <div class="card mb-4 border-primary">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2 bg-primary bg-opacity-10 border-primary">
         <span class="fw-bold">
-            <i class="bi bi-cloud-check-fill me-2"></i>
+            <i aria-hidden="true" class="bi bi-cloud-check-fill me-2"></i>
             Update v<?= esc($upgradePending['version']) ?> downloaded and ready
         </span>
         <form method="post" action="/admin/updates/cancel">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-x-lg me-1"></i>Cancel
+                <i aria-hidden="true" class="bi bi-x-lg me-1"></i>Cancel
             </button>
         </form>
     </div>
@@ -77,13 +77,13 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <!-- Diff summary badges -->
         <div class="d-flex flex-wrap gap-2 mb-3">
             <span class="badge text-bg-success fs-6 px-3 py-2">
-                <i class="bi bi-plus-lg me-1"></i><?= count($diff['added']) ?> added
+                <i aria-hidden="true" class="bi bi-plus-lg me-1"></i><?= count($diff['added']) ?> added
             </span>
             <span class="badge text-bg-warning fs-6 px-3 py-2">
-                <i class="bi bi-pencil me-1"></i><?= count($diff['modified']) ?> modified
+                <i aria-hidden="true" class="bi bi-pencil me-1"></i><?= count($diff['modified']) ?> modified
             </span>
             <span class="badge text-bg-danger fs-6 px-3 py-2">
-                <i class="bi bi-dash-lg me-1"></i><?= count($diff['deleted']) ?> deleted
+                <i aria-hidden="true" class="bi bi-dash-lg me-1"></i><?= count($diff['deleted']) ?> deleted
             </span>
             <span class="badge text-bg-secondary fs-6 px-3 py-2">
                 <?= $diff['unchanged'] ?> unchanged
@@ -94,7 +94,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
             <?php // Deletions are computed inside these directories and nowhere
                   // else, so what is covered is part of reading the counts above. ?>
             <p class="text-body-secondary small mb-3">
-                <i class="bi bi-folder me-1"></i>
+                <i aria-hidden="true" class="bi bi-folder me-1"></i>
                 Covers <?= esc(implode(', ', array_merge($upgradePending['roots'], $upgradePending['files'] ?? []))) ?> —
                 anything outside is left untouched.
             </p>
@@ -104,26 +104,26 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <?php if ($totalChanges > 0): ?>
         <details <?= $totalChanges <= 15 ? 'open' : '' ?> class="mb-3">
             <summary class="text-body-secondary small mb-2" style="cursor:pointer;user-select:none">
-                <i class="bi bi-list-ul me-1"></i><?= $totalChanges ?> file<?= $totalChanges > 1 ? 's' : '' ?> affected
+                <i aria-hidden="true" class="bi bi-list-ul me-1"></i><?= $totalChanges ?> file<?= $totalChanges > 1 ? 's' : '' ?> affected
             </summary>
             <div class="bg-body-tertiary rounded" style="max-height:300px;overflow-y:auto;">
                 <table class="table table-sm mb-0">
                     <tbody>
                     <?php foreach ($diff['added'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i class="bi bi-plus-circle-fill text-success small"></i></td>
+                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-plus-circle-fill text-success small"></i></td>
                         <td><code class="text-success" style="font-size:.78rem"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
                     <?php foreach ($diff['modified'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i class="bi bi-pencil-fill text-warning small"></i></td>
+                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-pencil-fill text-warning small"></i></td>
                         <td><code class="text-warning" style="font-size:.78rem"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
                     <?php foreach ($diff['deleted'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i class="bi bi-dash-circle-fill text-danger small"></i></td>
+                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-dash-circle-fill text-danger small"></i></td>
                         <td><code class="text-body-secondary text-decoration-line-through" style="font-size:.78rem"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
@@ -134,7 +134,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <?php endif; ?>
 
         <div class="alert alert-secondary py-2 small mb-3">
-            <i class="bi bi-info-circle me-1"></i>
+            <i aria-hidden="true" class="bi bi-info-circle me-1"></i>
             A backup of modified files will be created in <code>writable/backups/</code> before any change.
             Pending SQL migrations will be applied automatically.
         </div>
@@ -142,8 +142,9 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <form method="post" action="/admin/updates/apply">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-success"
-                    onclick="return confirm('Apply update v<?= esc($upgradePending['version'], 'js') ?>?\nModified files will be backed up before being overwritten.')">
-                <i class="bi bi-play-fill me-1"></i>Apply update v<?= esc($upgradePending['version']) ?>
+                    data-confirm="<?= esc('Apply update v' . $upgradePending['version'] . "?\nModified files will be backed up before being overwritten.", 'attr') ?>"
+                    data-confirm-title="Apply update" data-confirm-button="Apply update" data-confirm-variant="success">
+                <i aria-hidden="true" class="bi bi-play-fill me-1"></i>Apply update v<?= esc($upgradePending['version']) ?>
             </button>
         </form>
     </div>
@@ -155,7 +156,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
     <!-- System info -->
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header"><i class="bi bi-info-circle me-1"></i>System info</div>
+            <div class="card-header"><i aria-hidden="true" class="bi bi-info-circle me-1"></i>System info</div>
             <div class="card-body">
                 <table class="table table-borderless table-sm mb-3">
                     <tbody>
@@ -183,12 +184,12 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 
                 <?php if (! $upgradePending): ?>
                 <button id="btn-check-remote" class="btn btn-outline-primary btn-sm">
-                    <i class="bi bi-cloud-arrow-down me-1"></i>Check for updates
+                    <i aria-hidden="true" class="bi bi-cloud-arrow-down me-1"></i>Check for updates
                 </button>
                 <div id="remote-result" class="mt-2"></div>
                 <?php else: ?>
                 <p class="text-body-secondary small mb-0">
-                    <i class="bi bi-hourglass-split me-1"></i>
+                    <i aria-hidden="true" class="bi bi-hourglass-split me-1"></i>
                     Update v<?= esc($upgradePending['version']) ?> waiting to be applied.
                 </p>
                 <?php endif; ?>
@@ -199,7 +200,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
     <!-- Cache -->
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header"><i class="bi bi-lightning-charge me-1"></i>Application cache</div>
+            <div class="card-header"><i aria-hidden="true" class="bi bi-lightning-charge me-1"></i>Application cache</div>
             <div class="card-body">
                 <table class="table table-borderless table-sm mb-3">
                     <tbody>
@@ -210,13 +211,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                         <tr>
                             <td class="text-body-secondary">Size (files)</td>
                             <td>
-                                <?php if ($cacheSize >= 1_048_576): ?>
-                                    <?= number_format($cacheSize / 1_048_576, 2) ?> MB
-                                <?php elseif ($cacheSize >= 1_024): ?>
-                                    <?= number_format($cacheSize / 1_024, 1) ?> KB
-                                <?php else: ?>
-                                    <?= $cacheSize ?> B
-                                <?php endif; ?>
+                                <?= fmt_bytes($cacheSize) ?>
                             </td>
                         </tr>
                     </tbody>
@@ -225,8 +220,9 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                 <form method="post" action="/admin/updates/clear-cache">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-outline-warning btn-sm"
-                            onclick="return confirm('Clear the application cache?')">
-                        <i class="bi bi-trash3 me-1"></i>Clear cache
+                            data-confirm="Clear the application cache?" data-confirm-title="Clear cache"
+                            data-confirm-button="Clear cache" data-confirm-variant="warning">
+                        <i aria-hidden="true" class="bi bi-trash3 me-1"></i>Clear cache
                     </button>
                 </form>
             </div>
@@ -237,18 +233,19 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 <!-- Migrations -->
 <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
-        <span><i class="bi bi-database me-1"></i>Database migrations (<?= count($migrations) ?>)</span>
+        <span><i aria-hidden="true" class="bi bi-database me-1"></i>Database migrations (<?= count($migrations) ?>)</span>
         <div class="d-flex align-items-center gap-2">
             <?php if ($pendingCount > 0): ?>
             <form method="post" action="/admin/updates/migrate">
                 <?= csrf_field() ?>
                 <button type="submit" class="btn btn-warning btn-sm"
-                        onclick="return confirm('Apply <?= $pendingCount ?> migration<?= $pendingCount > 1 ? 's' : '' ?>?')">
-                    <i class="bi bi-play-fill me-1"></i>Apply <?= $pendingCount ?> migration<?= $pendingCount > 1 ? 's' : '' ?>
+                        data-confirm="Apply <?= $pendingCount ?> migration<?= $pendingCount > 1 ? 's' : '' ?>?" data-confirm-title="Apply migrations"
+                        data-confirm-button="Apply" data-confirm-variant="warning">
+                    <i aria-hidden="true" class="bi bi-play-fill me-1"></i>Apply <?= $pendingCount ?> migration<?= $pendingCount > 1 ? 's' : '' ?>
                 </button>
             </form>
             <?php else: ?>
-            <span class="badge text-bg-success px-3 py-2"><i class="bi bi-check-lg me-1"></i>Database up to date</span>
+            <span class="badge text-bg-success px-3 py-2"><i aria-hidden="true" class="bi bi-check-lg me-1"></i>Database up to date</span>
             <?php endif; ?>
         </div>
     </div>
@@ -281,9 +278,9 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
             <tr data-status="<?= $m['applied'] ? 'applied' : 'pending' ?>">
                 <td class="text-center">
                     <?php if ($m['applied']): ?>
-                        <i class="bi bi-check-circle-fill text-success" title="Applied"></i>
+                        <i aria-hidden="true" class="bi bi-check-circle-fill text-success" title="Applied"></i>
                     <?php else: ?>
-                        <i class="bi bi-clock-fill text-warning" title="Pending"></i>
+                        <i aria-hidden="true" class="bi bi-clock-fill text-warning" title="Pending"></i>
                     <?php endif; ?>
                 </td>
                 <td><code class="text-body-secondary small"><?= esc($m['version']) ?></code></td>
@@ -292,7 +289,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                 </td>
                 <td class="text-body-secondary small">
                     <?php if ($m['applied']): ?>
-                        <?= esc($m['ran_at']) ?>
+                        <?= fmt_time($m['ran_at'], 'full', '—') ?>
                     <?php else: ?>
                         <span class="badge text-bg-warning">Pending</span>
                     <?php endif; ?>
@@ -316,9 +313,9 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
     <?php $backupTotal = array_sum(array_column($backups, 'size')); ?>
     <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
         <span>
-            <i class="bi bi-archive me-1"></i>Backups (<?= count($backups) ?>)
+            <i aria-hidden="true" class="bi bi-archive me-1"></i>Backups (<?= count($backups) ?>)
             <span class="text-body-secondary small ms-1">
-                <?= $backupTotal >= 1_048_576 ? number_format($backupTotal / 1_048_576, 1) . ' MB' : number_format($backupTotal / 1_024, 1) . ' KB' ?> on disk
+                <?= fmt_bytes($backupTotal) ?> on disk
             </span>
         </span>
         <span class="text-body-secondary small">
@@ -351,7 +348,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                 <td class="small">
                     <?php if ($b['to_version']): ?>
                         <span class="text-body-secondary"><?= esc($b['from_version'] ?? '?') ?></span>
-                        <i class="bi bi-arrow-right mx-1 text-body-secondary"></i>
+                        <i aria-hidden="true" class="bi bi-arrow-right mx-1 text-body-secondary"></i>
                         <span class="text-primary"><?= esc($b['to_version']) ?></span>
                     <?php else: ?>
                         <span class="text-body-secondary">—</span>
@@ -362,18 +359,12 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                     <?php if ($b['migrations'] > 0): ?>
                         <span class="badge text-bg-danger ms-1"
                               title="That update shipped <?= (int) $b['migrations'] ?> migration file(s). Restoring reverts code only — the database is left as it is.">
-                            <i class="bi bi-database-exclamation me-1"></i><?= (int) $b['migrations'] ?> migration<?= $b['migrations'] > 1 ? 's' : '' ?>
+                            <i aria-hidden="true" class="bi bi-database-exclamation me-1"></i><?= (int) $b['migrations'] ?> migration<?= $b['migrations'] > 1 ? 's' : '' ?>
                         </span>
                     <?php endif; ?>
                 </td>
                 <td class="text-body-secondary small">
-                    <?php if ($b['size'] >= 1_048_576): ?>
-                        <?= number_format($b['size'] / 1_048_576, 1) ?> MB
-                    <?php elseif ($b['size'] >= 1_024): ?>
-                        <?= number_format($b['size'] / 1_024, 1) ?> KB
-                    <?php else: ?>
-                        <?= (int) $b['size'] ?> B
-                    <?php endif; ?>
+                    <?= fmt_bytes($b['size']) ?>
                 </td>
                 <td class="text-end">
                     <?php
@@ -398,6 +389,9 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                         }
 
                         $warning .= 'This cannot be undone.';
+                        // The text above is written with literal \n markers; the
+                        // dialog wants real line breaks.
+                        $warning = str_replace('\n', "\n", $warning);
                     ?>
                     <form method="post" action="/admin/updates/rollback" class="d-inline">
                         <?= csrf_field() ?>
@@ -412,16 +406,18 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                             </div>
                         <?php endif; ?>
                         <button type="submit" class="btn btn-sm btn-outline-warning"
-                                onclick="return confirm('<?= $warning ?>')">
-                            <i class="bi bi-arrow-counterclockwise me-1"></i>Restore
+                                data-confirm="<?= esc($warning, 'attr') ?>" data-confirm-title="Restore backup"
+                                data-confirm-button="Restore" data-confirm-variant="warning">
+                            <i aria-hidden="true" class="bi bi-arrow-counterclockwise me-1"></i>Restore
                         </button>
                     </form>
                     <form method="post" action="/admin/updates/backups/delete" class="d-inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="backup" value="<?= esc($b['name']) ?>">
-                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete this backup"
-                                onclick="return confirm('Delete this backup?\n\nYou will no longer be able to restore the update it precedes.')">
-                            <i class="bi bi-trash3"></i>
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete this backup" aria-label="Delete this backup"
+                                data-confirm="Delete this backup?&#10;&#10;You will no longer be able to restore the update it precedes."
+                                data-confirm-title="Delete backup" data-confirm-button="Delete backup">
+                            <i aria-hidden="true" class="bi bi-trash3"></i>
                         </button>
                     </form>
                 </td>
@@ -432,7 +428,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
     </div>
 
     <div class="card-footer small">
-        <span class="text-warning"><i class="bi bi-database-exclamation me-1"></i><strong>Restoring reverts code, never the database.</strong></span>
+        <span class="text-warning"><i aria-hidden="true" class="bi bi-database-exclamation me-1"></i><strong>Restoring reverts code, never the database.</strong></span>
         <span class="text-body-secondary">
             Migrations applied by an update stay applied, so a restored install can
             end up running older code against a newer schema. Roll those migrations
@@ -501,7 +497,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
             if (isNewer && data.required_step) {
                 stepNotice = `
                     <div class="alert alert-primary py-2 mt-2 mb-0 small">
-                        <i class="bi bi-signpost-split me-1"></i>
+                        <i aria-hidden="true" class="bi bi-signpost-split me-1"></i>
                         The update server serves this release on its own because it must not be
                         skipped.${data.latest_version
                             ? ` Once it is applied, v${h(data.latest_version)} becomes available.`
@@ -515,7 +511,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
                 const skipped = Array.isArray(data.skipped_versions) ? data.skipped_versions : [];
                 skipWarning = `
                     <div class="alert alert-warning py-2 mt-2 mb-0 small">
-                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        <i aria-hidden="true" class="bi bi-exclamation-triangle me-1"></i>
                         <strong>v${h(data.version)} does not cover ${h(missed.join(', '))}.</strong>
                         ${skipped.length
                             ? `Version${skipped.length > 1 ? 's' : ''} ${h(skipped.join(', '))} did, and installing
@@ -537,7 +533,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
                         <input type="hidden" name="zip_url"      value="${h(data.zip_url)}">
                         <input type="hidden" name="manifest_url" value="${h(data.manifest_url || '')}">
                         <button type="submit" class="btn btn-success btn-sm" id="btn-download">
-                            <i class="bi bi-cloud-arrow-down me-1"></i>Download v${h(data.version)} and prepare
+                            <i aria-hidden="true" class="bi bi-cloud-arrow-down me-1"></i>Download v${h(data.version)} and prepare
                         </button>
                     </form>`;
             }
@@ -548,7 +544,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
                         <strong>Latest version: v${h(data.version)}</strong>
                         ${isNewer
                             ? (data.required_step
-                                ? '<span class="badge text-bg-primary"><i class="bi bi-signpost-split me-1"></i>Required step</span>'
+                                ? '<span class="badge text-bg-primary"><i aria-hidden="true" class="bi bi-signpost-split me-1"></i>Required step</span>'
                                 : '<span class="badge text-bg-success">New version available!</span>')
                             : '<span class="badge text-bg-secondary">You are up to date</span>'}
                         ${data.date ? `<span class="text-body-secondary small">Released ${h(data.date)}</span>` : ''}
@@ -580,7 +576,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
         })
         .finally(() => {
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-cloud-arrow-down me-1"></i>Check for updates';
+            btn.innerHTML = '<i aria-hidden="true" class="bi bi-cloud-arrow-down me-1"></i>Check for updates';
         });
 });
 

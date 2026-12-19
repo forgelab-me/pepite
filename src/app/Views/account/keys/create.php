@@ -11,7 +11,7 @@
 </p>
 
 <?php if ($errors !== []): ?>
-    <div class="alert alert-danger"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
+    <div class="alert alert-danger" role="alert"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
 <?php endif ?>
 
 <?php if ($feeds === []): ?>

@@ -2,11 +2,9 @@
 <?= $this->section('title') ?>API keys — Admin<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<a class="d-inline-block mb-3 text-body-secondary text-decoration-none" href="<?= site_url('admin/updates') ?>">&larr; Admin</a>
-
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <h1 class="h3 mb-0">API keys</h1>
-    <a class="btn btn-primary" href="<?= site_url('admin/keys/create') ?>"><i class="bi bi-plus-lg me-1"></i>New key</a>
+    <a class="btn btn-primary" href="<?= site_url('admin/keys/create') ?>"><i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New key</a>
 </div>
 
 <div class="card">
@@ -29,14 +27,16 @@
                             <?php endforeach ?>
                         <?php endif ?>
                     </td>
-                    <td><?= esc($key['last_used_at'] ?? 'never') ?></td>
-                    <td class="text-end text-nowrap">
+                    <td><?= fmt_time($key['last_used_at'] ?? null) ?></td>
+                    <td class="text-end"><div class="d-flex flex-wrap justify-content-end gap-2">
                         <a class="btn btn-sm btn-outline-secondary" href="<?= site_url('admin/keys/' . $key['id'] . '/edit') ?>">Edit</a>
                         <form method="post" action="<?= site_url('admin/keys/' . $key['id'] . '/revoke') ?>" class="d-inline"
-                              onsubmit="return confirm('Revoke this key?');">
+                              data-confirm="Revoke the key “<?= esc($key['name'], 'attr') ?>”? Anything still using it stops working immediately."
+                              data-confirm-title="Revoke API key" data-confirm-button="Revoke key">
                             <?= csrf_field() ?>
                             <button type="submit" class="btn btn-sm btn-outline-danger">Revoke</button>
                         </form>
+                        </div>
                     </td>
                 </tr>
             <?php endforeach ?>

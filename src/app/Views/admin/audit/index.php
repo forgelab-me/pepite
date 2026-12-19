@@ -2,7 +2,6 @@
 <?= $this->section('title') ?>Audit log — Admin<?= $this->endSection() ?>
 <?= $this->section('content') ?>
 
-<a class="d-inline-block mb-3 text-body-secondary text-decoration-none" href="<?= site_url('admin/updates') ?>">&larr; Admin</a>
 <h1 class="h3">Audit log</h1>
 <p class="text-body-secondary">
     Deletions, delisting, API keys, admins, trusted publishers and feeds — newest first.
@@ -15,11 +14,11 @@
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Target</th></tr></thead>
+                <thead><tr><th>When (<?= esc(config('App')->appTimezone) ?>)</th><th>Who</th><th>Action</th><th>Target</th></tr></thead>
                 <tbody>
                 <?php foreach ($entries as $entry): ?>
                     <tr>
-                        <td class="text-nowrap"><?= esc($entry['created_at']) ?></td>
+                        <td class="text-nowrap"><?= fmt_time($entry['created_at'], 'full', '—') ?></td>
                         <td>
                             <?= esc($entry['actor_label'] ?? '—') ?>
                             <span class="badge text-bg-secondary"><?= esc($entry['via']) ?></span>

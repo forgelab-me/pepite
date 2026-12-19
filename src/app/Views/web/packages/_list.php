@@ -20,7 +20,7 @@ $showFeedBadge ??= false;
                     <img src="<?= esc($package['iconUrl']) ?>" alt="" width="40" height="40" class="rounded flex-shrink-0" loading="lazy">
                 <?php else: ?>
                     <div class="rounded bg-body-tertiary flex-shrink-0 d-flex align-items-center justify-content-center text-body-secondary" style="width:40px;height:40px;">
-                        <i class="bi bi-box-seam"></i>
+                        <i aria-hidden="true" class="bi bi-box-seam"></i>
                     </div>
                 <?php endif ?>
                 <div class="flex-grow-1">
@@ -37,7 +37,7 @@ $showFeedBadge ??= false;
                                 <span class="badge text-bg-secondary"><?= esc($package['feed_name']) ?></span>
                             <?php endif ?>
                         </span>
-                        <span class="text-body-secondary small"><?= (int) $package['total_downloads'] ?> downloads</span>
+                        <span class="text-body-secondary small"><?= fmt_count($package['total_downloads'], 'download') ?></span>
                     </div>
                     <?php if (! empty($package['latest_description'])): ?>
                         <p class="text-body-secondary small mb-1 text-truncate"><?= esc($package['latest_description']) ?></p>
@@ -46,6 +46,9 @@ $showFeedBadge ??= false;
                         <?php foreach (array_slice($package['tags'], 0, 5) as $tag): ?>
                             <span class="badge text-bg-secondary me-1"><?= esc($tag) ?></span>
                         <?php endforeach ?>
+                        <?php if (count($package['tags']) > 5): ?>
+                            <span class="text-body-secondary small" title="<?= esc(implode(', ', array_slice($package['tags'], 5)), 'attr') ?>">+<?= count($package['tags']) - 5 ?> more</span>
+                        <?php endif ?>
                     <?php endif ?>
                 </div>
             </a>

@@ -7,95 +7,16 @@
     <link rel="icon" href="<?= base_url('favicon.ico') ?>" sizes="any">
     <link rel="stylesheet" href="<?= base_url('vendor/bootstrap/bootstrap.min.css') ?>">
     <link rel="stylesheet" href="<?= base_url('vendor/bootstrap-icons/bootstrap-icons.min.css') ?>">
+    <?= view('layout/_theme') ?>
     <style>
-        /* Pépite's own palette, bridged onto Bootstrap's CSS variable API
-           (5.3+) rather than Bootstrap's default blue. Vendored locally —
-           see public/vendor/NOTICE.md — so nothing here reaches a CDN, and
-           dark mode follows the OS the same way it always has: a media
-           query, not a toggle or a data-attribute that needs JS on load. */
-        :root {
-            --pepite-accent: #a8791f;
-            --pepite-accent-rgb: 168, 121, 31;
-            --pepite-ok: #2f7d4f;
-            --pepite-ok-rgb: 47, 125, 79;
-            --pepite-danger: #b3341f;
-            --pepite-danger-rgb: 179, 52, 31;
-            /* Stays this warm amber in both themes, deliberately — accent
-               already carries "brand/action" and switches to blue at night,
-               so warning needs its own fixed identity to still read as
-               "pay attention" rather than as another action button. */
-            --pepite-warning: #a8791f;
-            --pepite-warning-rgb: 168, 121, 31;
+        :root { font-size: 16px; }
 
-            --bs-body-bg: #fbfaf7;
-            --bs-body-bg-rgb: 251, 250, 247;
-            --bs-body-color: #1c1a17;
-            --bs-body-color-rgb: 28, 26, 23;
-            --bs-emphasis-color: #1c1a17;
-            --bs-emphasis-color-rgb: 28, 26, 23;
-            --bs-secondary-color: #6b6459;
-            --bs-secondary-color-rgb: 107, 100, 89;
-            --bs-tertiary-bg: #f4f1ea;
-            /* Every bg-*/text-* utility with an opacity variant (bg-body-tertiary
-               included) reads the -rgb companion, not the hex variable above —
-               forgetting it here left those utilities on Bootstrap's stock light
-               grey even in dark mode, unreadable against dark-mode text. */
-            --bs-tertiary-bg-rgb: 244, 241, 234;
-            --bs-border-color: #e3ded4;
-            --bs-border-color-translucent: #e3ded4;
-
-            --bs-primary: var(--pepite-accent);
-            --bs-primary-rgb: var(--pepite-accent-rgb);
-            --bs-link-color: var(--pepite-accent);
-            --bs-link-color-rgb: var(--pepite-accent-rgb);
-            --bs-link-hover-color: var(--pepite-accent);
-            --bs-link-hover-color-rgb: var(--pepite-accent-rgb);
-            --bs-code-color: var(--pepite-accent);
-            --bs-success: var(--pepite-ok);
-            --bs-success-rgb: var(--pepite-ok-rgb);
-            --bs-danger: var(--pepite-danger);
-            --bs-danger-rgb: var(--pepite-danger-rgb);
-            --bs-warning: var(--pepite-warning);
-            --bs-warning-rgb: var(--pepite-warning-rgb);
-
-            --bs-card-bg: #fff;
-            --bs-card-border-color: var(--bs-border-color);
-            --bs-card-cap-bg: var(--bs-tertiary-bg);
-            --bs-table-color: var(--bs-body-color);
-            --bs-table-bg: transparent;
-            --bs-table-border-color: var(--bs-border-color);
-            --bs-table-hover-bg: var(--bs-tertiary-bg);
-
-            font-size: 16px;
-        }
-
+        /* Dark: Bootstrap's hamburger icon is a dark stroke — invisible on
+           the dark navbar until it is redrawn light. */
         @media (prefers-color-scheme: dark) {
-            :root {
-                --pepite-accent: #5b9cf6;
-                --pepite-accent-rgb: 91, 156, 246;
-                --pepite-ok: #6bc48f;
-                --pepite-ok-rgb: 107, 196, 143;
-                --pepite-danger: #e0685a;
-                --pepite-danger-rgb: 224, 104, 90;
-
-                --bs-body-bg: #14171c;
-                --bs-body-bg-rgb: 20, 23, 28;
-                --bs-body-color: #e6e9ee;
-                --bs-body-color-rgb: 230, 233, 238;
-                --bs-emphasis-color: #f4f6f8;
-                --bs-emphasis-color-rgb: 244, 246, 248;
-                --bs-secondary-color: #8c93a1;
-                --bs-secondary-color-rgb: 140, 147, 161;
-                --bs-tertiary-bg: #21252c;
-                --bs-tertiary-bg-rgb: 33, 37, 44;
-                --bs-border-color: #2b3037;
-                --bs-border-color-translucent: #2b3037;
-
-                --bs-card-bg: #1b1f26;
-                --bs-heading-color: #e6e9ee;
+            .navbar {
+                --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28230, 233, 238, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
             }
-
-            .navbar, .card { color-scheme: dark; }
         }
 
         /* Column layout so the footer sits at the bottom on short pages
@@ -116,49 +37,58 @@
             --bs-navbar-brand-hover-color: var(--bs-primary);
             --bs-navbar-toggler-border-color: var(--bs-border-color);
         }
+        .navbar .nav-link.active { font-weight: 600; }
+        .navbar .dropdown-toggle { background: none; border: 0; }
+
+        /* The menu inherits the page palette; its active entry is a button
+           fill, so it takes the text colour that goes on the accent. */
+        .dropdown-menu {
+            --bs-dropdown-bg: var(--bs-card-bg);
+            --bs-dropdown-color: var(--bs-body-color);
+            --bs-dropdown-border-color: var(--bs-border-color);
+            --bs-dropdown-link-color: var(--bs-body-color);
+            --bs-dropdown-link-hover-color: var(--bs-body-color);
+            --bs-dropdown-link-hover-bg: var(--bs-tertiary-bg);
+            --bs-dropdown-link-active-color: var(--pepite-on-accent);
+            --bs-dropdown-link-active-bg: var(--pepite-accent);
+        }
         .navbar-brand { font-weight: 700; }
+
+        /* Visible only while focused (visually-hidden-focusable); without a
+           position it would sit in the flow above the sticky navbar. */
+        .skip-link:focus {
+            position: fixed; top: .5rem; left: .5rem; z-index: 1100;
+            padding: .5rem 1rem; border-radius: .375rem;
+            background: var(--bs-card-bg); color: var(--bs-body-color);
+            box-shadow: 0 0 0 .25rem rgba(var(--pepite-accent-rgb), .35);
+        }
+        main.site:focus { outline: 0; }
         .navbar .app-version { font-size: .75rem; color: var(--bs-secondary-color); }
 
-        /* Bootstrap bakes each interactive component's own colour into a
-           local custom property rather than reading --bs-primary at the
-           root — confirmed in the browser, not assumed: badges and plain
-           links pick up the palette above for free, buttons/alerts/focus
-           rings do not. These override the rendered property directly,
-           which works regardless of which internal variable a given
-           component actually reads. */
-        .btn-primary { color: #fff; background-color: var(--pepite-accent); border-color: var(--pepite-accent); }
-        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
-            color: #fff;
-            background-color: color-mix(in srgb, var(--pepite-accent) 85%, black);
-            border-color: color-mix(in srgb, var(--pepite-accent) 80%, black);
-        }
-        .btn-outline-primary { color: var(--pepite-accent); border-color: var(--pepite-accent); }
-        .btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
-            color: #fff; background-color: var(--pepite-accent); border-color: var(--pepite-accent);
-        }
-        .btn-danger { color: #fff; background-color: var(--pepite-danger); border-color: var(--pepite-danger); }
-        .btn-danger:hover, .btn-danger:focus { background-color: color-mix(in srgb, var(--pepite-danger) 85%, black); border-color: color-mix(in srgb, var(--pepite-danger) 80%, black); }
-        .btn-outline-danger { color: var(--pepite-danger); border-color: var(--pepite-danger); }
-        .btn-outline-danger:hover, .btn-outline-danger:focus { color: #fff; background-color: var(--pepite-danger); border-color: var(--pepite-danger); }
-        .btn-success { color: #fff; background-color: var(--pepite-ok); border-color: var(--pepite-ok); }
-        .btn-outline-success { color: var(--pepite-ok); border-color: var(--pepite-ok); }
-        .btn-outline-success:hover, .btn-outline-success:focus { color: #fff; background-color: var(--pepite-ok); border-color: var(--pepite-ok); }
-        .btn-warning { color: #fff; background-color: var(--pepite-warning); border-color: var(--pepite-warning); }
-        .btn-warning:hover, .btn-warning:focus { color: #fff; background-color: color-mix(in srgb, var(--pepite-warning) 85%, black); border-color: color-mix(in srgb, var(--pepite-warning) 80%, black); }
-        .btn-outline-warning { color: var(--pepite-warning); border-color: var(--pepite-warning); }
-        .btn-outline-warning:hover, .btn-outline-warning:focus { color: #fff; background-color: var(--pepite-warning); border-color: var(--pepite-warning); }
+        /* The dialog's message keeps the line breaks of the text it was given
+           (several warnings are written as short paragraphs). */
+        .confirm-message { white-space: pre-line; }
 
-        .alert-primary { color: var(--pepite-accent); background-color: rgba(var(--pepite-accent-rgb), .12); border-color: rgba(var(--pepite-accent-rgb), .3); }
-        .alert-success { color: var(--pepite-ok); background-color: rgba(var(--pepite-ok-rgb), .12); border-color: rgba(var(--pepite-ok-rgb), .3); }
-        .alert-danger  { color: var(--pepite-danger); background-color: rgba(var(--pepite-danger-rgb), .12); border-color: rgba(var(--pepite-danger-rgb), .3); }
-        .alert-warning { color: var(--pepite-warning); background-color: rgba(168, 121, 31, .12); border-color: rgba(168, 121, 31, .3); }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--pepite-accent);
-            box-shadow: 0 0 0 .25rem rgba(var(--pepite-accent-rgb), .25);
+        /* Touch screens: small buttons are the common case in tables (Copy,
+           Manage, Delist, Revoke), so they get a 44px target there. Mouse
+           users keep the compact size. */
+        @media (pointer: coarse) {
+            .btn-sm, .input-group-sm > .btn {
+                --bs-btn-padding-y: .55rem;
+                --bs-btn-padding-x: .85rem;
+                min-height: 2.75rem;
+                min-width: 2.75rem;
+            }
+            .navbar .nav-link, .dropdown-item {
+                padding-top: .7rem;
+                padding-bottom: .7rem;
+            }
         }
-        .form-check-input:checked { background-color: var(--pepite-accent); border-color: var(--pepite-accent); }
-        .form-check-input:focus { border-color: var(--pepite-accent); box-shadow: 0 0 0 .25rem rgba(var(--pepite-accent-rgb), .25); }
+
+        /* Numbers in a right-aligned column: equal-width digits, so thousands
+           and units line up from one row to the next. */
+        .table .text-end { font-variant-numeric: tabular-nums; }
+
         .card { box-shadow: 0 1px 2px rgba(20, 16, 8, .06); }
         code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
         .back-link { font-size: .9rem; }
@@ -168,37 +98,71 @@
     <?= $this->renderSection('head') ?>
 </head>
 <body>
-<nav class="navbar navbar-expand-md border-bottom sticky-top" style="background: var(--bs-card-bg);">
+<a class="skip-link visually-hidden-focusable" href="#main">Skip to content</a>
+
+<?php
+    // aria-current="page" on the exact page, "true" on a section that
+    // contains it (a feed's settings sit under "Manage feeds"), so the nav
+    // says where you are both to the eye (.active) and to a screen reader.
+    $path       = trim(uri_string(), '/');
+    $navState   = static function (string $uri, array $sections) use ($path): ?string {
+        $current = $path === trim($uri, '/') ? 'page' : null;
+        foreach ($sections as $section) {
+            if ($current === null && ($path === $section || str_starts_with($path, $section . '/'))) {
+                $current = 'true';
+            }
+        }
+
+        return $current;
+    };
+    $navAttrs   = static fn (?string $state): string => $state === null ? '' : ' active" aria-current="' . $state;
+    $navLink    = static fn (string $label, string $uri, array $sections = []): string => '<li class="nav-item"><a class="nav-link'
+        . $navAttrs($navState($uri, $sections)) . '" href="' . site_url(trim($uri, '/')) . '">' . esc($label) . '</a></li>';
+    $menuLink   = static fn (string $label, string $uri): string => '<li><a class="dropdown-item'
+        . $navAttrs($navState($uri, [$uri])) . '" href="' . site_url($uri) . '">' . esc($label) . '</a></li>';
+
+    // The admin pages are siblings of each other, not of the public ones:
+    // one "Admin" menu keeps the bar to five entries instead of nine.
+    $adminPages  = ['Manage feeds' => 'admin/feeds', 'API keys' => 'admin/keys', 'Admins' => 'admin/users', 'Audit' => 'admin/audit', 'Updates' => 'admin/updates'];
+    $inAdmin     = $path === 'admin' || str_starts_with($path, 'admin/');
+?>
+<nav class="navbar navbar-expand-md border-bottom sticky-top" style="background: var(--bs-card-bg);" aria-label="Main">
     <div class="container-md">
         <a class="navbar-brand" href="<?= site_url('/') ?>">
             Pépite <span class="app-version"><?= esc(\Config\Updater::VERSION) ?></span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main"
+                aria-controls="nav-main" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="nav-main">
             <ul class="navbar-nav gap-md-2">
-                <li class="nav-item"><a class="nav-link" href="<?= site_url('/') ?>">Feeds</a></li>
-                <li class="nav-item"><a class="nav-link" href="<?= site_url('search') ?>">Search</a></li>
+                <?= $navLink('Feeds', '/', ['browse']) ?>
+                <?= $navLink('Search', 'search') ?>
                 <?php if (function_exists('auth') && auth()->loggedIn()): ?>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('account') ?>">My account</a></li>
+                    <?= $navLink('My account', 'account', ['account']) ?>
                     <?php if (auth()->user()->inGroup('admin')): ?>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/feeds') ?>">Manage feeds</a></li>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/keys') ?>">API keys</a></li>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/users') ?>">Admins</a></li>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/audit') ?>">Audit</a></li>
-                        <li class="nav-item"><a class="nav-link" href="<?= site_url('admin/updates') ?>">Updates</a></li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link dropdown-toggle<?= $inAdmin ? ' active' : '' ?>" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false"
+                                    <?= $inAdmin ? 'aria-current="true"' : '' ?>>Admin</button>
+                            <ul class="dropdown-menu dropdown-menu-md-end">
+                                <?php foreach ($adminPages as $label => $uri): ?>
+                                    <?= $menuLink($label, $uri) ?>
+                                <?php endforeach ?>
+                            </ul>
+                        </li>
                     <?php endif ?>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('logout') ?>">Log out</a></li>
+                    <?= $navLink('Log out', 'logout') ?>
                 <?php else: ?>
-                    <li class="nav-item"><a class="nav-link" href="<?= site_url('login') ?>">Log in</a></li>
+                    <?= $navLink('Log in', 'login') ?>
                 <?php endif ?>
             </ul>
         </div>
     </div>
 </nav>
 
-<main class="site container-md py-4">
+<main id="main" tabindex="-1" class="site container-md py-4">
     <?php
         $flashMessage = session()->getFlashdata('message') ?? session()->getFlashdata('success');
         $flashWarning = session()->getFlashdata('warning');
@@ -206,12 +170,12 @@
     ?>
     <?php if ($flashMessage): ?>
         <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
-            <i class="bi bi-check-circle-fill flex-shrink-0"></i><div><?= esc($flashMessage) ?></div>
+            <i aria-hidden="true" class="bi bi-check-circle-fill flex-shrink-0"></i><div><?= esc($flashMessage) ?></div>
         </div>
     <?php endif ?>
     <?php if ($flashWarning): ?>
         <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
-            <i class="bi bi-exclamation-triangle-fill flex-shrink-0"></i><div><?= esc($flashWarning) ?></div>
+            <i aria-hidden="true" class="bi bi-exclamation-triangle-fill flex-shrink-0"></i><div><?= esc($flashWarning) ?></div>
         </div>
     <?php endif ?>
     <?php // The update panel (forgelab-me/ci4-updater) reports every outcome —
@@ -220,7 +184,7 @@
           // it itself: skipping these two silently swallows the result. ?>
     <?php if ($flashError): ?>
         <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
-            <i class="bi bi-exclamation-octagon-fill flex-shrink-0"></i><div><?= esc($flashError) ?></div>
+            <i aria-hidden="true" class="bi bi-exclamation-octagon-fill flex-shrink-0"></i><div><?= esc($flashError) ?></div>
         </div>
     <?php endif ?>
     <?php // `content` is used by the updater panel, `main` by Shield's views. ?>
@@ -232,12 +196,37 @@
     <div class="container-md d-flex flex-wrap justify-content-between gap-2">
         <span class="text-body-secondary">&copy; <?= date('Y') ?> ForgeLab — MIT</span>
         <a href="https://github.com/forgelab-me/pepite" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-github me-1"></i>forgelab-me/pepite
+            <i aria-hidden="true" class="bi bi-github me-1"></i>forgelab-me/pepite
         </a>
     </div>
 </footer>
 
+<?php // One confirmation dialog for every destructive action; public/js/pepite.js
+      // fills and opens it for any form carrying data-confirm. ?>
+<div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="confirm-title">Please confirm</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="confirm-message mb-0" id="confirm-message"></p>
+                <div class="mt-3" id="confirm-typed" hidden>
+                    <label class="form-label" for="confirm-input">Type <code id="confirm-expect"></code> to confirm</label>
+                    <input class="form-control" type="text" id="confirm-input" autocomplete="off" autocapitalize="off" spellcheck="false">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="<?= base_url('vendor/bootstrap/bootstrap.bundle.min.js') ?>"></script>
+<script src="<?= base_url('js/pepite.js') ?>?v=<?= esc(\Config\Updater::VERSION, 'url') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
 </html>
