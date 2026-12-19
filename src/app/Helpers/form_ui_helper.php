@@ -123,7 +123,7 @@ if (! function_exists('ui_summary')) {
         $items = '';
 
         foreach ($errors as $field => $message) {
-            $text   = esc($message);
+            $text = esc($message);
             $items .= '<li>' . (is_string($field) ? '<a class="alert-link" href="#' . $field . '">' . $text . '</a>' : $text) . '</li>';
         }
 

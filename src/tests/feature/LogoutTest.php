@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use CodeIgniter\Security\Exceptions\SecurityException;
 use CodeIgniter\Shield\Entities\User;
 use CodeIgniter\Shield\Models\UserModel;
 use CodeIgniter\Shield\Test\AuthenticationTesting;
@@ -46,7 +47,7 @@ final class LogoutTest extends CIUnitTestCase
 
         try {
             $this->post('logout');
-        } catch (\CodeIgniter\Security\Exceptions\SecurityException) {
+        } catch (SecurityException) {
             $threw = true;
         }
 

@@ -7,6 +7,7 @@ namespace Tests\Unit;
 use CodeIgniter\Test\CIUnitTestCase;
 use DateTimeImmutable;
 use DateTimeZone;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @internal
@@ -49,34 +50,43 @@ final class FormatHelperTest extends CIUnitTestCase
         $this->assertSame('0 B', fmt_bytes(-5));
     }
 
-    /**
-     * @return iterable<string, array{string, string}>
-     */
-    public static function relativeMoments(): iterable
-    {
-        // "now" is 2026-08-10 12:00:00 UTC in every case below.
-        yield 'same second'          => ['2026-08-10 12:00:00', 'just now'];
-        yield 'half a minute'        => ['2026-08-10 11:59:30', 'just now'];
-        yield 'one minute'           => ['2026-08-10 11:59:00', '1 minute ago'];
-        yield 'five minutes'         => ['2026-08-10 11:55:00', '5 minutes ago'];
-        yield 'one hour'             => ['2026-08-10 11:00:00', '1 hour ago'];
-        yield 'three hours'          => ['2026-08-10 09:00:00', '3 hours ago'];
-        yield 'yesterday'            => ['2026-08-09 06:00:00', 'yesterday'];
-        yield 'three days'           => ['2026-08-07 12:00:00', '3 days ago'];
-        yield 'a week or more'       => ['2026-08-02 12:00:00', '2 Aug 2026'];
-        yield 'last year'            => ['2025-12-31 23:59:59', '31 Dec 2025'];
-        yield 'skew in the future'   => ['2026-08-10 12:02:00', 'just now'];
-        yield 'really in the future' => ['2026-08-12 12:00:00', '12 Aug 2026'];
-    }
-
-    /**
-     * @dataProvider relativeMoments
-     */
+    #[DataProvider('provideRelativeWording')]
     public function testRelativeWording(string $value, string $expected): void
     {
         $html = fmt_time($value, 'ago', 'never', $this->now());
 
         $this->assertStringContainsString('>' . $expected . '</time>', $html);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideRelativeWording(): iterable
+    {
+        // "now" is 2026-08-10 12:00:00 UTC in every case below.
+        yield 'same second' => ['2026-08-10 12:00:00', 'just now'];
+
+        yield 'half a minute' => ['2026-08-10 11:59:30', 'just now'];
+
+        yield 'one minute' => ['2026-08-10 11:59:00', '1 minute ago'];
+
+        yield 'five minutes' => ['2026-08-10 11:55:00', '5 minutes ago'];
+
+        yield 'one hour' => ['2026-08-10 11:00:00', '1 hour ago'];
+
+        yield 'three hours' => ['2026-08-10 09:00:00', '3 hours ago'];
+
+        yield 'yesterday' => ['2026-08-09 06:00:00', 'yesterday'];
+
+        yield 'three days' => ['2026-08-07 12:00:00', '3 days ago'];
+
+        yield 'a week or more' => ['2026-08-02 12:00:00', '2 Aug 2026'];
+
+        yield 'last year' => ['2025-12-31 23:59:59', '31 Dec 2025'];
+
+        yield 'skew in the future' => ['2026-08-10 12:02:00', 'just now'];
+
+        yield 'really in the future' => ['2026-08-12 12:00:00', '12 Aug 2026'];
     }
 
     public function testATimeElementKeepsTheExactMomentReadable(): void
