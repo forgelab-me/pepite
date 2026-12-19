@@ -11,6 +11,8 @@ release, and connected instances see it on `/admin/updates`.
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-19
+
 ### Security
 
 - **Logging out is now a POST behind CSRF, not a link.** `GET /logout` ended
