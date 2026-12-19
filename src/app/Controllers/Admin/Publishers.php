@@ -52,17 +52,17 @@ final class Publishers extends Controller
         $errors = [];
 
         if (! in_array($provider, $providers, true)) {
-            $errors[] = 'Unknown or disabled provider.';
+            $errors['provider'] = 'Unknown or disabled provider.';
         }
 
         // owner/repo (GitHub) or namespace/subgroup/.../project (GitLab,
         // which nests groups) — at least one slash, no bare name.
         if (preg_match('#\A[\w.-]+(?:/[\w.-]+)+\z#', $repository) !== 1) {
-            $errors[] = 'The repository must be shaped like "account/repo" (GitLab: "group/subgroup/project" is fine too).';
+            $errors['repository'] = 'The repository must be shaped like "account/repo" (GitLab: "group/subgroup/project" is fine too).';
         }
 
         if (preg_match('/\A\d+\z/', $ownerId) !== 1) {
-            $errors[] = 'The numeric account/namespace id is required (a typo here means nothing will ever authenticate).';
+            $errors['repository_owner_id'] = 'The numeric account/namespace id is required (a typo here means nothing will ever authenticate).';
         }
 
         if ($errors !== []) {

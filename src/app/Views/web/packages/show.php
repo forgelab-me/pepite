@@ -29,12 +29,6 @@
 
 <?php if (! empty($version['description'])): ?><p><?= esc($version['description']) ?></p><?php endif ?>
 
-<div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-primary" href="<?= site_url('feeds/' . $feed['slug'] . '/v3/flatcontainer/' . $package['package_id_lower'] . '/' . $version['version_normalized_lower'] . '/' . $package['package_id_lower'] . '.' . $version['version_normalized_lower'] . '.nupkg') ?>">
-        <i aria-hidden="true" class="bi bi-download me-1"></i>Download the .nupkg
-    </a>
-</div>
-
 <div class="card mb-3">
     <div class="card-header">Install</div>
     <div class="card-body">
@@ -50,16 +44,26 @@
             <div class="tab-pane fade show active" id="install-cli" role="tabpanel" aria-labelledby="install-cli-tab">
                 <div class="d-flex gap-2">
                     <code class="bg-body-tertiary rounded px-2 py-1 flex-grow-1 user-select-all" id="install-cli-text">dotnet add package <?= esc($package['package_id']) ?> --version <?= esc($version['version_normalized']) ?></code>
-                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="#install-cli-text" aria-label="Copy the dotnet add package command"><i aria-hidden="true" class="bi bi-clipboard"></i></button>
+                    <button type="button" class="btn btn-primary flex-shrink-0" data-copy="#install-cli-text" aria-label="Copy the dotnet add package command"><i aria-hidden="true" class="bi bi-clipboard me-1"></i><span data-copy-label>Copy</span></button>
                 </div>
             </div>
             <div class="tab-pane fade" id="install-pkgref" role="tabpanel" aria-labelledby="install-pkgref-tab">
                 <div class="d-flex gap-2">
                     <code class="bg-body-tertiary rounded px-2 py-1 flex-grow-1 user-select-all" id="install-pkgref-text">&lt;PackageReference Include="<?= esc($package['package_id']) ?>" Version="<?= esc($version['version_normalized']) ?>" /&gt;</code>
-                    <button type="button" class="btn btn-sm btn-outline-secondary flex-shrink-0" data-copy="#install-pkgref-text" aria-label="Copy the PackageReference element"><i aria-hidden="true" class="bi bi-clipboard"></i></button>
+                    <button type="button" class="btn btn-primary flex-shrink-0" data-copy="#install-pkgref-text" aria-label="Copy the PackageReference element"><i aria-hidden="true" class="bi bi-clipboard me-1"></i><span data-copy-label>Copy</span></button>
                 </div>
             </div>
         </div>
+        <p class="small text-body-secondary mt-3 mb-0">
+            The command needs <?= esc($feed['name']) ?> as a NuGet source:
+            <a href="<?= site_url('browse/' . $feed['slug']) ?>">get its URL</a>.
+        </p>
+    </div>
+    <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span class="text-body-secondary small">Or take the package file and add it to a local source yourself.</span>
+        <a class="btn btn-outline-secondary btn-sm" href="<?= site_url('feeds/' . $feed['slug'] . '/v3/flatcontainer/' . $package['package_id_lower'] . '/' . $version['version_normalized_lower'] . '/' . $package['package_id_lower'] . '.' . $version['version_normalized_lower'] . '.nupkg') ?>">
+            <i aria-hidden="true" class="bi bi-download me-1"></i>Download the .nupkg
+        </a>
     </div>
 </div>
 
@@ -67,7 +71,7 @@
     <div class="col-md-6">
         <div class="card h-100">
             <div class="card-header">Versions</div>
-            <ul class="list-group list-group-flush" style="max-height: 20rem; overflow-y: auto;">
+            <ul class="list-group list-group-flush scroll-20">
                 <?php foreach ($versions as $row): ?>
                     <li class="list-group-item d-flex justify-content-between align-items-center">
                         <span>

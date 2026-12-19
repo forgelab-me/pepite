@@ -108,7 +108,7 @@ final class Install extends Controller
     /**
      * @param list<array{label: string, ok: bool}> $requirements
      * @param array<string, mixed>                 $post
-     * @param list<string>                         $errors
+     * @param array<string, string>                $errors
      */
     private function fail(array $requirements, array $post, array $errors, int $status = 400): ResponseInterface
     {
@@ -147,36 +147,36 @@ final class Install extends Controller
     /**
      * @param array<string, mixed> $post
      *
-     * @return list<string>
+     * @return array<string, string> field => message
      */
     private function validateInput(array $post): array
     {
         $errors = [];
 
         if (trim((string) ($post['base_url'] ?? '')) === '') {
-            $errors[] = 'The site URL is required.';
+            $errors['base_url'] = 'The site URL is required.';
         }
 
         $driver = (string) ($post['db_driver'] ?? '');
 
         if (! in_array($driver, ['MySQLi', 'SQLite3'], true)) {
-            $errors[] = 'Choose a database engine.';
+            $errors['db_driver'] = 'Choose a database engine.';
         }
 
         if ($driver === 'MySQLi' && trim((string) ($post['db_database'] ?? '')) === '') {
-            $errors[] = 'The MySQL database name is required.';
+            $errors['db_database'] = 'The MySQL database name is required.';
         }
 
         if (! filter_var($post['admin_email'] ?? '', FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'Invalid administrator e-mail address.';
+            $errors['admin_email'] = 'Invalid administrator e-mail address.';
         }
 
         if (trim((string) ($post['admin_username'] ?? '')) === '') {
-            $errors[] = 'Administrator username is required.';
+            $errors['admin_username'] = 'Administrator username is required.';
         }
 
         if (strlen((string) ($post['admin_password'] ?? '')) < 8) {
-            $errors[] = 'The administrator password must be at least 8 characters.';
+            $errors['admin_password'] = 'The administrator password must be at least 8 characters.';
         }
 
         return $errors;

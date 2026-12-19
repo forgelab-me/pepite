@@ -9,9 +9,7 @@
     time, instead of holding a long-lived secret in its settings. No secret is stored here.
 </p>
 
-<?php if ($errors !== []): ?>
-    <div class="alert alert-danger" role="alert"><?php foreach ($errors as $error): ?><p class="mb-0"><?= esc($error) ?></p><?php endforeach ?></div>
-<?php endif ?>
+<?= ui_summary($errors) ?>
 
 <?php if ($publishers === []): ?>
     <p class="text-body-secondary">No trusted publishers on this feed.</p>
@@ -61,23 +59,26 @@
 
             <div class="mb-3">
                 <label class="form-label" for="provider">Provider</label>
-                <select class="form-select" id="provider" name="provider">
+                <select class="form-select<?= ui_invalid($errors, 'provider') ?>" id="provider" name="provider"<?= ui_aria($errors, 'provider') ?>>
                     <?php foreach ($providers as $provider): ?>
-                        <option value="<?= esc($provider) ?>"><?= esc(ucfirst($provider)) ?></option>
+                        <option value="<?= esc($provider) ?>"<?= ui_selected('provider', $provider) ?>><?= esc(ucfirst($provider)) ?></option>
                     <?php endforeach ?>
                 </select>
+                <?= ui_error($errors, 'provider') ?>
             </div>
 
             <div class="mb-3">
                 <label class="form-label" for="repository">Repository (account/repo — GitLab: group/subgroup/project is fine too)</label>
-                <input class="form-control" type="text" id="repository" name="repository" placeholder="forgelab-me/pepite" required>
+                <input class="form-control<?= ui_invalid($errors, 'repository') ?>" type="text" id="repository" name="repository" value="<?= ui_value('repository') ?>" placeholder="forgelab-me/pepite" required autocomplete="off" autocapitalize="off" spellcheck="false"<?= ui_aria($errors, 'repository') ?>>
+                <?= ui_error($errors, 'repository') ?>
             </div>
 
             <div class="mb-1">
                 <label class="form-label" for="repository_owner_id">Numeric account / namespace id</label>
-                <input class="form-control" type="text" id="repository_owner_id" name="repository_owner_id" placeholder="10387667" required>
+                <input class="form-control<?= ui_invalid($errors, 'repository_owner_id') ?>" type="text" id="repository_owner_id" name="repository_owner_id" value="<?= ui_value('repository_owner_id') ?>" placeholder="10387667" required inputmode="numeric" pattern="[0-9]+" autocomplete="off"<?= ui_aria($errors, 'repository_owner_id', 'owner-id-help') ?>>
+                <?= ui_error($errors, 'repository_owner_id') ?>
             </div>
-            <p class="text-body-secondary small mb-3">
+            <p class="text-body-secondary small mb-3" id="owner-id-help">
                 Not the account name — a name can be released and claimed by someone else, the id
                 can't. GitHub: <code>api.github.com/users/&lt;account&gt;</code>. GitLab: the
                 namespace's <code>id</code> field at <code>gitlab.example.com/api/v4/namespaces/&lt;path&gt;</code>.
@@ -85,7 +86,7 @@
 
             <div class="mb-1">
                 <label class="form-label" for="environment">CI environment (optional)</label>
-                <input class="form-control" type="text" id="environment" name="environment" placeholder="release">
+                <input class="form-control" type="text" id="environment" name="environment" value="<?= ui_value('environment') ?>" placeholder="release" autocomplete="off" autocapitalize="off" spellcheck="false">
             </div>
             <p class="text-body-secondary small mb-3">
                 Empty = any job in the repository. Set, it becomes required — paired with a protected
@@ -95,7 +96,7 @@
 
             <div class="mb-1">
                 <label class="form-label" for="workflow">Workflow / pipeline file (optional)</label>
-                <input class="form-control" type="text" id="workflow" name="workflow" placeholder=".github/workflows/release.yml">
+                <input class="form-control" type="text" id="workflow" name="workflow" value="<?= ui_value('workflow') ?>" placeholder=".github/workflows/release.yml" autocomplete="off" autocapitalize="off" spellcheck="false">
             </div>
             <p class="text-body-secondary small mb-3">
                 Empty = any workflow in the repository. Set, only a run of that exact file may mint —
@@ -108,11 +109,11 @@
 
             <div class="mb-3">
                 <label class="form-label" for="id_pattern">Identifier pattern (glob, optional)</label>
-                <input class="form-control" type="text" id="id_pattern" name="id_pattern" placeholder="Contoso.*">
+                <input class="form-control" type="text" id="id_pattern" name="id_pattern" value="<?= ui_value('id_pattern') ?>" placeholder="Contoso.*" autocomplete="off" autocapitalize="off" spellcheck="false">
             </div>
 
             <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox" id="can_create_package" name="can_create_package" value="1">
+                <input class="form-check-input" type="checkbox" id="can_create_package" name="can_create_package" value="1"<?= ui_checked('can_create_package') ?>>
                 <label class="form-check-label" for="can_create_package">Can create new identifiers (not just push existing versions)</label>
             </div>
 

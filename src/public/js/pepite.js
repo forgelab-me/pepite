@@ -1,5 +1,5 @@
 /*
- * Pépite's two shared interactions, loaded on every page of the layout after
+ * Pépite's shared interactions, loaded on every page of the layout after
  * Bootstrap's bundle. Markup opts in with data attributes; no inline handler
  * is needed, which also keeps a strict Content-Security-Policy possible.
  *
@@ -13,6 +13,8 @@
  *            data-confirm-expect="text" to make the user type that text,
  *            which is then sent as the form's name="confirm" field.
  *   Select   <input data-autoselect> selects its content when focused.
+ *   Errors   <div data-error-summary> (the alert above a form that failed
+ *            validation) takes focus on load, so the news is not missed.
  */
 (function () {
     'use strict';
@@ -115,6 +117,14 @@
             event.target.select();
         }
     });
+
+    /* -------------------------------------------------------------- Errors */
+
+    // A form re-rendered after a failed submit looks almost unchanged; moving
+    // focus to the summary tells a keyboard or screen-reader user what happened.
+    // preventScroll is off on purpose: the summary sits above the fields.
+    var summary = document.querySelector('[data-error-summary]');
+    if (summary) { summary.focus(); }
 
     /* ------------------------------------------------------------- Confirm */
 

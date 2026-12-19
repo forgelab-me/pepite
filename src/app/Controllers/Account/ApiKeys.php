@@ -79,7 +79,7 @@ final class ApiKeys extends Controller
 
         if ($feed === null) {
             return $this->response->setBody(view('account/keys/create', [
-                'errors' => ['Pick a feed that accepts new packages from outside contributors.'],
+                'errors' => ['feed' => 'Pick a feed that accepts new packages from outside contributors.'],
                 'feeds'  => $this->claimableFeeds(),
             ]));
         }

@@ -17,8 +17,11 @@ $routes->get('browse/(:segment)/recent.atom', 'Web\Feeds::recent/$1');
 $routes->get('browse/(:segment)/(:segment)', 'Web\Packages::show/$1/$2');
 $routes->get('browse/(:segment)/(:segment)/(:segment)', 'Web\Packages::show/$1/$2/$3');
 
-// Shield: login, logout, register, magic link, password reset.
-service('auth')->routes($routes);
+// Shield: login, register, magic link, password reset. Its logout is a GET
+// link, which any page could trigger for a logged-in user: replaced below.
+service('auth')->routes($routes, ['except' => ['logout']]);
+$routes->post('logout', 'Logout::logoutAction', ['as' => 'logout', 'filter' => 'csrf']);
+$routes->get('logout', 'Logout::moved');
 
 // Self-update panel. `group:admin` already covers "must be logged in".
 service('updater')->routes($routes, ['prefix' => 'admin', 'filter' => 'group:admin']);

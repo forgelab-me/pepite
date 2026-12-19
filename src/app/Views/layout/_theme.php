@@ -196,6 +196,16 @@
     .alert-danger  { color: var(--pepite-danger); background-color: rgba(var(--pepite-danger-rgb), .12); border-color: rgba(var(--pepite-danger-rgb), .3); }
     .alert-warning { color: var(--pepite-warning-text); background-color: rgba(var(--pepite-warning-rgb), .12); border-color: rgba(var(--pepite-warning-rgb), .3); }
 
+    /* Bootstrap darkens a link inside an alert against a light alert background;
+       on the tinted one used here that left it unreadable in the dark theme.
+       It takes the alert's own colour and the underline carries "link". */
+    .alert .alert-link { color: inherit; font-weight: 600; text-decoration: underline; }
+    .alert .alert-link:hover, .alert .alert-link:focus { text-decoration-thickness: 2px; }
+
+    /* Field errors: Bootstrap's own red is 4.3:1 on the light page. */
+    .invalid-feedback { color: var(--pepite-danger); }
+    .form-control.is-invalid, .form-select.is-invalid, .form-check-input.is-invalid { border-color: var(--pepite-danger); }
+
     /* Focus rings: Bootstrap hard-codes its blue on these. */
     .form-control:focus, .form-select:focus {
         border-color: var(--pepite-accent);

@@ -16,7 +16,7 @@ $command   = sprintf('dotnet nuget add source %s --name %s', $sourceUrl, $feed['
     . ($isPrivate ? ' --username any --password <API_KEY> --store-password-in-clear-text' : '');
 ?>
 <?php if ($compact): ?>
-    <div class="input-group input-group-sm mt-1" style="max-width: 26rem;">
+    <div class="input-group input-group-sm mt-1 source-compact">
         <input type="text" class="form-control font-monospace" id="<?= esc($sourceId) ?>" value="<?= esc($sourceUrl) ?>" readonly
                aria-label="NuGet source URL of <?= esc($feed['name']) ?>" data-autoselect>
         <button type="button" class="btn btn-outline-secondary" title="Copy the NuGet source URL"

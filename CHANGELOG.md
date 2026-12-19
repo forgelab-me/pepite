@@ -11,8 +11,35 @@ release, and connected instances see it on `/admin/updates`.
 
 ## [Unreleased]
 
+### Security
+
+- **Logging out is now a POST behind CSRF, not a link.** `GET /logout` ended
+  the session, so any page able to load an image or a URL could sign a
+  logged-in user out. The navbar's "Log out" is now a button in a form; an
+  old `/logout` link or bookmark just lands on the home page without signing
+  anyone out.
+
 ### Changed
 
+- **Form errors are attached to their field.** A failed submit now opens with a
+  summary that takes focus and links each problem to its field, the field is
+  marked invalid and described by its message, and what you typed is kept
+  (the admin, feed, key, publisher and installer forms used to come back
+  empty). Fields also carry the right `autocomplete`, `autocapitalize` and
+  `inputmode` hints, so a browser no longer offers your own login when you
+  create someone else's account, or fills the installer's database password
+  with a saved one.
+- **The feeds home page tells you what is in each feed**: package count, last
+  published, and the NuGet source URL with a Copy button, instead of a name and
+  a description. With no public feed, an administrator gets a "Create the first
+  feed" button.
+- **On a package page, Install is the main action.** The Copy buttons of the
+  install commands are now the one filled button; "Download the .nupkg" moved
+  below them as a secondary option, and a line points to the feed's source URL.
+- **The update panel** has a proper page heading, uses classes instead of inline
+  styles, announces which migration filter is active, and builds its form
+  addresses from the site URL, so it also works when Pépite is not served from
+  the root of its domain.
 - **Dates, counts and sizes are formatted for people.** "Last used" shows
   "5 minutes ago", "yesterday" or the date ("7 Aug 2026") from a week on,
   instead of `2026-08-07 17:33:30`; hovering shows the exact moment. Counts get

@@ -21,7 +21,7 @@ final class Feeds extends Controller
 
     public function index(): ResponseInterface
     {
-        $feeds = model(FeedModel::class)->where('visibility', 'public')->orderBy('name', 'ASC')->findAll();
+        $feeds = model(FeedModel::class)->publicWithStats();
 
         return $this->response->setBody(view('web/feeds/index', ['feeds' => $feeds]));
     }

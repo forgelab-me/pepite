@@ -34,7 +34,6 @@ final class RouteInventoryTest extends CIUnitTestCase
         // Shield's own screens (login, register, magic link, logout, 2FA/activation actions).
         'login',
         'login/',
-        'logout',
         'register',
         'auth/a/',
     ];
@@ -96,6 +95,12 @@ final class RouteInventoryTest extends CIUnitTestCase
             }
 
             return $changes && ! in_array('csrf', $names, true) ? 'a state-changing account route must carry csrf' : null;
+        }
+
+        // Ending a session changes state: a POST behind csrf. The GET is only
+        // a redirect for old bookmarks (see App\Controllers\Logout).
+        if ($route === 'logout') {
+            return $verb === 'GET' || in_array('csrf', $names, true) ? null : 'logging out must carry csrf';
         }
 
         // Route keys are the compiled patterns: (:segment) is ([^/]+).

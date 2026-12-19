@@ -20,7 +20,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
 
 <div class="d-flex align-items-center gap-2 mb-3">
     <i aria-hidden="true" class="bi bi-arrow-repeat text-primary fs-4"></i>
-    <h2 class="h5 mb-0">Updates</h2>
+    <h1 class="h5 mb-0">Updates</h1>
 </div>
 
 <?php if (! empty($keyProblem)): ?>
@@ -65,7 +65,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
             <i aria-hidden="true" class="bi bi-cloud-check-fill me-2"></i>
             Update v<?= esc($upgradePending['version']) ?> downloaded and ready
         </span>
-        <form method="post" action="/admin/updates/cancel">
+        <form method="post" action="<?= site_url('admin/updates/cancel') ?>">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-sm btn-outline-secondary">
                 <i aria-hidden="true" class="bi bi-x-lg me-1"></i>Cancel
@@ -103,28 +103,28 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <!-- File list (collapsible) -->
         <?php if ($totalChanges > 0): ?>
         <details <?= $totalChanges <= 15 ? 'open' : '' ?> class="mb-3">
-            <summary class="text-body-secondary small mb-2" style="cursor:pointer;user-select:none">
+            <summary class="text-body-secondary small mb-2 summary-toggle">
                 <i aria-hidden="true" class="bi bi-list-ul me-1"></i><?= $totalChanges ?> file<?= $totalChanges > 1 ? 's' : '' ?> affected
             </summary>
-            <div class="bg-body-tertiary rounded" style="max-height:300px;overflow-y:auto;">
+            <div class="bg-body-tertiary rounded scroll-300">
                 <table class="table table-sm mb-0">
                     <tbody>
                     <?php foreach ($diff['added'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-plus-circle-fill text-success small"></i></td>
-                        <td><code class="text-success" style="font-size:.78rem"><?= esc($f) ?></code></td>
+                        <td class="ps-2 col-icon"><i aria-hidden="true" class="bi bi-plus-circle-fill text-success small"></i></td>
+                        <td><code class="text-success code-sm"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
                     <?php foreach ($diff['modified'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-pencil-fill text-warning small"></i></td>
-                        <td><code class="text-warning" style="font-size:.78rem"><?= esc($f) ?></code></td>
+                        <td class="ps-2 col-icon"><i aria-hidden="true" class="bi bi-pencil-fill text-warning small"></i></td>
+                        <td><code class="text-warning code-sm"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
                     <?php foreach ($diff['deleted'] as $f): ?>
                     <tr>
-                        <td style="width:1.8rem" class="ps-2"><i aria-hidden="true" class="bi bi-dash-circle-fill text-danger small"></i></td>
-                        <td><code class="text-body-secondary text-decoration-line-through" style="font-size:.78rem"><?= esc($f) ?></code></td>
+                        <td class="ps-2 col-icon"><i aria-hidden="true" class="bi bi-dash-circle-fill text-danger small"></i></td>
+                        <td><code class="text-body-secondary text-decoration-line-through code-sm"><?= esc($f) ?></code></td>
                     </tr>
                     <?php endforeach; ?>
                     </tbody>
@@ -139,7 +139,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
             Pending SQL migrations will be applied automatically.
         </div>
 
-        <form method="post" action="/admin/updates/apply">
+        <form method="post" action="<?= site_url('admin/updates/apply') ?>">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-success"
                     data-confirm="<?= esc('Apply update v' . $upgradePending['version'] . "?\nModified files will be backed up before being overwritten.", 'attr') ?>"
@@ -161,7 +161,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                 <table class="table table-borderless table-sm mb-3">
                     <tbody>
                         <tr>
-                            <td class="text-body-secondary" style="width:45%"><?= esc($appName) ?></td>
+                            <td class="text-body-secondary w-45"><?= esc($appName) ?></td>
                             <td>
                                 <span class="badge text-bg-primary">v<?= esc($appVersion) ?></span>
                                 <small class="text-body-secondary ms-1"><?= esc($appDate) ?></small>
@@ -205,7 +205,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                 <table class="table table-borderless table-sm mb-3">
                     <tbody>
                         <tr>
-                            <td class="text-body-secondary" style="width:45%">Adapter</td>
+                            <td class="text-body-secondary w-45">Adapter</td>
                             <td><?= esc($cacheAdapter) ?></td>
                         </tr>
                         <tr>
@@ -217,7 +217,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                     </tbody>
                 </table>
 
-                <form method="post" action="/admin/updates/clear-cache">
+                <form method="post" action="<?= site_url('admin/updates/clear-cache') ?>">
                     <?= csrf_field() ?>
                     <button type="submit" class="btn btn-outline-warning btn-sm"
                             data-confirm="Clear the application cache?" data-confirm-title="Clear cache"
@@ -236,7 +236,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <span><i aria-hidden="true" class="bi bi-database me-1"></i>Database migrations (<?= count($migrations) ?>)</span>
         <div class="d-flex align-items-center gap-2">
             <?php if ($pendingCount > 0): ?>
-            <form method="post" action="/admin/updates/migrate">
+            <form method="post" action="<?= site_url('admin/updates/migrate') ?>">
                 <?= csrf_field() ?>
                 <button type="submit" class="btn btn-warning btn-sm"
                         data-confirm="Apply <?= $pendingCount ?> migration<?= $pendingCount > 1 ? 's' : '' ?>?" data-confirm-title="Apply migrations"
@@ -250,14 +250,14 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         </div>
     </div>
 
-    <div class="px-3 pt-2 pb-0 d-flex gap-1" id="migration-tabs">
-        <button class="btn btn-sm btn-primary active" data-filter="all">
+    <div class="px-3 pt-2 pb-0 d-flex gap-1" id="migration-tabs" role="group" aria-label="Filter migrations">
+        <button type="button" class="btn btn-sm btn-primary active" data-filter="all" aria-pressed="true">
             All <span class="badge text-bg-secondary ms-1"><?= count($migrations) ?></span>
         </button>
-        <button class="btn btn-sm btn-outline-primary" data-filter="pending">
+        <button type="button" class="btn btn-sm btn-outline-primary" data-filter="pending" aria-pressed="false">
             Pending <span class="badge text-bg-warning ms-1"><?= $pendingCount ?></span>
         </button>
-        <button class="btn btn-sm btn-outline-secondary" data-filter="applied">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-filter="applied" aria-pressed="false">
             Applied <span class="badge text-bg-secondary ms-1"><?= count($migrations) - $pendingCount ?></span>
         </button>
     </div>
@@ -266,7 +266,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
         <table class="table table-sm mb-0" id="migration-table">
             <thead>
                 <tr>
-                    <th style="width:2rem"></th>
+                    <th class="col-status"><span class="visually-hidden">Status</span></th>
                     <th>Version</th>
                     <th>Name</th>
                     <th>Applied at</th>
@@ -393,7 +393,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                         // dialog wants real line breaks.
                         $warning = str_replace('\n', "\n", $warning);
                     ?>
-                    <form method="post" action="/admin/updates/rollback" class="d-inline">
+                    <form method="post" action="<?= site_url('admin/updates/rollback') ?>" class="d-inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="backup" value="<?= esc($b['name']) ?>">
                         <?php if ($b['batch'] !== null): ?>
@@ -411,7 +411,7 @@ own; re-run `php spark updater:setup --views -f` and reapply this if a future
                             <i aria-hidden="true" class="bi bi-arrow-counterclockwise me-1"></i>Restore
                         </button>
                     </form>
-                    <form method="post" action="/admin/updates/backups/delete" class="d-inline">
+                    <form method="post" action="<?= site_url('admin/updates/backups/delete') ?>" class="d-inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="backup" value="<?= esc($b['name']) ?>">
                         <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete this backup" aria-label="Delete this backup"
@@ -447,10 +447,12 @@ document.querySelectorAll('#migration-tabs button').forEach(btn => {
     btn.addEventListener('click', function () {
         document.querySelectorAll('#migration-tabs button').forEach(b => {
             b.classList.remove('active', 'btn-primary');
+            b.setAttribute('aria-pressed', 'false');
             b.classList.add(b.dataset.filter === 'applied' ? 'btn-outline-secondary' : 'btn-outline-primary');
         });
         this.classList.remove('btn-outline-primary', 'btn-outline-secondary');
         this.classList.add('active', 'btn-primary');
+        this.setAttribute('aria-pressed', 'true');
 
         const filter = this.dataset.filter;
         document.querySelectorAll('#migration-table tbody tr[data-status]').forEach(row => {
@@ -467,7 +469,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Checking…';
     result.innerHTML = '';
 
-    fetch('/admin/updates/check-remote')
+    fetch(<?= json_encode(site_url('admin/updates/check-remote'), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?>)
         .then(r => r.json())
         .then(data => {
             if (data.error) {
@@ -527,7 +529,7 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
                 const csrfField = document.querySelector('meta[name="csrf-field"]').content;
                 const csrfHash  = document.querySelector('meta[name="csrf-hash"]').content;
                 downloadForm = `
-                    <form method="post" action="/admin/updates/download" class="mt-2" id="download-form">
+                    <form method="post" action="<?= site_url('admin/updates/download') ?>" class="mt-2" id="download-form">
                         <input type="hidden" name="${h(csrfField)}" value="${h(csrfHash)}">
                         <input type="hidden" name="version"      value="${h(data.version)}">
                         <input type="hidden" name="zip_url"      value="${h(data.zip_url)}">
@@ -550,8 +552,8 @@ document.getElementById('btn-check-remote')?.addEventListener('click', function 
                         ${data.date ? `<span class="text-body-secondary small">Released ${h(data.date)}</span>` : ''}
                     </div>
                     ${data.changelog ? `<details class="mt-2">
-                        <summary style="cursor:pointer" class="opacity-75 small">Changelog</summary>
-                        <pre class="mt-1 p-2 rounded small mb-0 bg-body-tertiary" style="white-space:pre-wrap;max-height:160px;overflow:auto">${h(data.changelog)}</pre>
+                        <summary class="opacity-75 small summary-toggle">Changelog</summary>
+                        <pre class="mt-1 p-2 rounded small mb-0 bg-body-tertiary changelog-pre">${h(data.changelog)}</pre>
                     </details>` : ''}
                     ${stepNotice}
                     ${skipWarning}

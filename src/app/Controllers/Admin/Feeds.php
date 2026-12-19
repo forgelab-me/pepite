@@ -74,7 +74,7 @@ final class Feeds extends Controller
         if ($name === '') {
             return $this->response->setBody(view('admin/feeds/edit', [
                 'feed'   => $feed,
-                'errors' => ['Name is required.'],
+                'errors' => ['name' => 'Name is required.'],
             ]));
         }
 

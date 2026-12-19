@@ -131,6 +131,28 @@ final class InstallTest extends CIUnitTestCase
     }
 
     /**
+     * The form comes back after a failed submit: it must still be the form the
+     * person filled in — SQLite still selected with the MySQL fields hidden
+     * (not shown again, empty), what they typed kept, and the problem
+     * attached to its field and announced.
+     */
+    public function testAFailedSubmitRedisplaysTheFormAsItWasFilled(): void
+    {
+        $data = $this->form();
+        unset($data['admin_email']);
+
+        $html = (string) $this->postWithCsrf($data)->response()->getBody();
+
+        $this->assertStringContainsString('id="mysql-fields" hidden', $html, 'SQLite was chosen: the MySQL fields stay hidden.');
+        $this->assertStringContainsString('data-error-summary', $html);
+        $this->assertStringContainsString('<a class="alert-link" href="#admin_email">Invalid administrator e-mail address.</a>', $html);
+        $this->assertStringContainsString('id="admin_email-error"', $html);
+        $this->assertMatchesRegularExpression('/id="admin_email"[^>]*aria-invalid="true"/', $html);
+        $this->assertStringContainsString('value="' . $data['admin_username'] . '"', $html, 'What was typed must survive the round trip.');
+        $this->assertStringNotContainsString('value="' . $data['admin_password'] . '"', $html, 'A password is never echoed back.');
+    }
+
+    /**
      * @param array<string, string> $data
      */
     private function postWithCsrf(array $data)

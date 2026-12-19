@@ -31,6 +31,34 @@ final class FeedModel extends Model
     }
 
     /**
+     * Every public feed for the home page, with what a visitor wants to know
+     * before opening one: how many packages it holds and when something was
+     * last published to it. One query, however many feeds there are.
+     *
+     * Only listed versions count towards "last published": a delisted one is
+     * not something a consumer can see or install.
+     *
+     * @return list<array<string, mixed>> feed rows plus package_count and last_published_at
+     */
+    public function publicWithStats(): array
+    {
+        $feeds    = $this->db->prefixTable('feeds');
+        $packages = $this->db->prefixTable('packages');
+        $versions = $this->db->prefixTable('package_versions');
+
+        $count = "(SELECT COUNT(*) FROM {$packages} p WHERE p.feed_id = {$feeds}.id)";
+        $last  = "(SELECT MAX(v.created_at) FROM {$versions} v JOIN {$packages} p ON p.id = v.package_id"
+            . " WHERE p.feed_id = {$feeds}.id AND v.is_listed = 1)";
+
+        return $this->builder()
+            ->select("{$feeds}.*, {$count} AS package_count, {$last} AS last_published_at", false)
+            ->where('visibility', 'public')
+            ->orderBy('name', 'ASC')
+            ->get()
+            ->getResultArray();
+    }
+
+    /**
      * The package types this feed accepts. An empty list means any.
      *
      * @param array<string, mixed> $feed

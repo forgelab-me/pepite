@@ -89,6 +89,19 @@
            and units line up from one row to the next. */
         .table .text-end { font-variant-numeric: tabular-nums; }
 
+        .search-box { max-width: 24rem; }
+        .scroll-20 { max-height: 20rem; overflow-y: auto; }
+        .source-compact { min-width: 14rem; max-width: 26rem; }
+
+        /* Update panel: small utilities instead of inline style attributes. */
+        .summary-toggle { cursor: pointer; user-select: none; }
+        .scroll-300 { max-height: 300px; overflow-y: auto; }
+        .col-icon { width: 1.8rem; }
+        .col-status { width: 2rem; }
+        .w-45 { width: 45%; }
+        .code-sm { font-size: .78rem; }
+        .changelog-pre { white-space: pre-wrap; max-height: 160px; overflow: auto; }
+
         .card { box-shadow: 0 1px 2px rgba(20, 16, 8, .06); }
         code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
         .back-link { font-size: .9rem; }
@@ -153,7 +166,13 @@
                             </ul>
                         </li>
                     <?php endif ?>
-                    <?= $navLink('Log out', 'logout') ?>
+                    <li class="nav-item">
+                        <?php // A POST, not a link: a GET that logs out can be triggered from any page. ?>
+                        <form method="post" action="<?= site_url('logout') ?>">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="nav-link">Log out</button>
+                        </form>
+                    </li>
                 <?php else: ?>
                     <?= $navLink('Log in', 'login') ?>
                 <?php endif ?>
