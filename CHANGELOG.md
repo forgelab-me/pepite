@@ -9,6 +9,8 @@ have to do when upgrading. When cutting a release, copy the section for that
 version into the update panel — `php spark update:manifest` embeds it in the
 release, and connected instances see it on `/admin/updates`.
 
+## [Unreleased]
+
 ## [1.13.0] - 2026-11-26
 
 Clearer feeds and "My account". The concept of a feed was hard to read from the
