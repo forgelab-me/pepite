@@ -64,7 +64,7 @@ jobs:
     # container instead of a container you start yourself.
     services:
       mariadb:
-        image: mariadb:11
+        image: mariadb:13
         env:
           MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
           MARIADB_DATABASE: pepite_test
