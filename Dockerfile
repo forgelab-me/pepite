@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------------------
 # Built on the same PHP image as the runtime stage rather than composer:2, so
 # the build pulls one base image instead of two.
-FROM php:8.5-apache AS vendor
+FROM php:8.6-apache AS vendor
 
 RUN set -eux; \
     apt-get update; \
@@ -36,7 +36,7 @@ RUN composer install \
 # ---------------------------------------------------------------------------
 # Stage 2 — runtime
 # ---------------------------------------------------------------------------
-FROM php:8.5-apache
+FROM php:8.6-apache
 
 # The base image already ships mbstring, dom, sqlite3/pdo_sqlite, openssl
 # (needed to verify signed releases) and OPcache — checked with `php -m`
